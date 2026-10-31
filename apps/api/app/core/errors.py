@@ -2,6 +2,7 @@ import http
 from typing import Any
 
 from fastapi import FastAPI, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -75,10 +76,15 @@ class NotFoundError(AppError):
 
 
 class ConflictError(AppError):
-    def __init__(self, message: str = "Resource already exists", details: Any = None):
+    def __init__(
+        self,
+        message: str = "Resource already exists",
+        code: str = "CONFLICT",
+        details: Any = None,
+    ):
         super().__init__(
             message=message,
-            code="CONFLICT",
+            code=code,
             status_code=409,
             details=details,
         )
@@ -90,6 +96,20 @@ class ValidationError(AppError):
             message=message,
             code="VALIDATION_ERROR",
             status_code=422,
+            details=details,
+        )
+
+
+class InvalidCursorError(AppError):
+    def __init__(
+        self,
+        message: str = "Invalid or tampered pagination cursor.",
+        details: Any = None,
+    ):
+        super().__init__(
+            message=message,
+            code="INVALID_CURSOR",
+            status_code=400,
             details=details,
         )
 
@@ -138,11 +158,12 @@ def build_error_envelope(
     details: Any = None,
     request_id: str = "unknown",
 ) -> dict[str, Any]:
+    encoded_details = jsonable_encoder(details) if details is not None else None
     return {
         "error": {
             "code": code,
             "message": message,
-            "details": details,
+            "details": encoded_details,
             "request_id": request_id,
         }
     }

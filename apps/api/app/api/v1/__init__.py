@@ -2,8 +2,15 @@ from fastapi import APIRouter
 
 from app.api.v1.admin import router as admin_router
 from app.api.v1.auth import router as auth_router
+from app.api.v1.catalog_lookups import router as catalog_lookups_router
+from app.api.v1.discounts import router as discounts_router
 from app.api.v1.health import router as health_router
+from app.api.v1.plans import router as plans_router
+from app.api.v1.pricing import router as pricing_router
+from app.api.v1.products import router as products_router
+from app.api.v1.quotation_templates import router as quotation_templates_router
 from app.api.v1.rbac_demo import router as rbac_demo_router
+from app.api.v1.taxes import router as taxes_router
 from app.api.v1.users import router as users_router
 from app.core.config import settings
 
@@ -12,6 +19,15 @@ api_v1_router.include_router(health_router)
 api_v1_router.include_router(auth_router)
 api_v1_router.include_router(users_router)
 api_v1_router.include_router(admin_router)
+
+# Phase 2: Catalog & Pricing
+api_v1_router.include_router(products_router)
+api_v1_router.include_router(taxes_router)
+api_v1_router.include_router(discounts_router)
+api_v1_router.include_router(plans_router)
+api_v1_router.include_router(quotation_templates_router)
+api_v1_router.include_router(catalog_lookups_router)
+api_v1_router.include_router(pricing_router)
 
 # Mount RBAC demo routes in non-production environments
 if settings.ENVIRONMENT != "production":

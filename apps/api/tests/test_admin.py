@@ -161,4 +161,3 @@ def test_auto_bootstrap_admin(db_session, monkeypatch):
     assert admin is not None
     assert admin.role == UserRole.ADMIN
     assert admin.is_active is True
-

@@ -13,9 +13,62 @@ from app.schemas.auth import (
     TokenResponse,
     VerifyEmailRequest,
 )
+from app.schemas.catalog_lookups import (
+    CatalogLookupsResponse,
+    LookupPlanItem,
+    LookupProductItem,
+    LookupTaxItem,
+)
+from app.schemas.discount import (
+    DiscountCreate,
+    DiscountListResponse,
+    DiscountResponse,
+    DiscountUpdate,
+)
 from app.schemas.invitation import (
     InvitationResponse,
     InviteStaffRequest,
+)
+from app.schemas.plan import (
+    PlanCreate,
+    PlanListResponse,
+    PlanResponse,
+    PlanUpdate,
+)
+from app.schemas.pricing import (
+    PricedLineItemResponse,
+    PricingPreviewLineInput,
+    PricingPreviewRequest,
+    PricingPreviewResponse,
+    TaxBreakdownResponse,
+)
+from app.schemas.product import (
+    BulkVariantItem,
+    BulkVariantsRequest,
+    ProductCreate,
+    ProductListResponse,
+    ProductResponse,
+    ProductUpdate,
+    ProductVariantCreate,
+    ProductVariantResponse,
+    ProductVariantUpdate,
+)
+from app.schemas.quotation_template import (
+    QuotationTemplateCreate,
+    QuotationTemplateListResponse,
+    QuotationTemplateResponse,
+    QuotationTemplateUpdate,
+    TemplateLineCreate,
+    TemplateLineReorderItem,
+    TemplateLineReorderRequest,
+    TemplateLineResponse,
+    TemplateLineUpdate,
+)
+from app.schemas.tax import (
+    TaxCreate,
+    TaxListResponse,
+    TaxResponse,
+    TaxUpdate,
 )
 from app.schemas.user import (
     ChangePasswordRequest,
@@ -26,6 +79,7 @@ from app.schemas.user import (
 )
 
 __all__ = [
+    # Auth & Users
     "AcceptInviteRequest",
     "ChangePasswordRequest",
     "CustomerProfileResponse",
@@ -42,4 +96,49 @@ __all__ = [
     "UserListResponse",
     "UserResponse",
     "VerifyEmailRequest",
+    # Products & Variants
+    "ProductCreate",
+    "ProductUpdate",
+    "ProductResponse",
+    "ProductListResponse",
+    "ProductVariantCreate",
+    "ProductVariantUpdate",
+    "ProductVariantResponse",
+    "BulkVariantItem",
+    "BulkVariantsRequest",
+    # Taxes
+    "TaxCreate",
+    "TaxUpdate",
+    "TaxResponse",
+    "TaxListResponse",
+    # Discounts
+    "DiscountCreate",
+    "DiscountUpdate",
+    "DiscountResponse",
+    "DiscountListResponse",
+    # Plans
+    "PlanCreate",
+    "PlanUpdate",
+    "PlanResponse",
+    "PlanListResponse",
+    # Quotation Templates
+    "QuotationTemplateCreate",
+    "QuotationTemplateUpdate",
+    "QuotationTemplateResponse",
+    "QuotationTemplateListResponse",
+    "TemplateLineCreate",
+    "TemplateLineUpdate",
+    "TemplateLineResponse",
+    "TemplateLineReorderItem",
+    "TemplateLineReorderRequest",
+    # Pricing & Lookups
+    "PricingPreviewLineInput",
+    "PricingPreviewRequest",
+    "PricingPreviewResponse",
+    "PricedLineItemResponse",
+    "TaxBreakdownResponse",
+    "LookupProductItem",
+    "LookupPlanItem",
+    "LookupTaxItem",
+    "CatalogLookupsResponse",
 ]
