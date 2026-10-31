@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "vitest run",
     "gen:api": "openapi-typescript ${NEXT_PUBLIC_API_URL:-http://localhost:8000}/api/v1/openapi.json -o src/lib/api-types.ts"
   },
   "dependencies": {
@@ -47,7 +48,8 @@
     "openapi-typescript": "^7.13.0",
     "prettier": "^3.9.10",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.0.5"
   },
   "packageManager": "pnpm@12.15.0"
 }

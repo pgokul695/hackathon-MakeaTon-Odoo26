@@ -66,3 +66,8 @@ gen-api:
 	cd apps/web && pnpm exec openapi-typescript src/lib/openapi.json -o src/lib/api-types.ts
 	rm -f apps/web/src/lib/openapi.json
 	@echo "==> Successfully updated apps/web/src/lib/api-types.ts"
+
+preview-emails:
+	@echo "==> Rendering email previews to dist/email_previews..."
+	PYTHONPATH=apps/api apps/api/.venv/bin/python -m app.cli preview-emails
+

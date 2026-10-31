@@ -1,0 +1,13 @@
+Verify your email address - Brightloop
+
+Hello {{ name | default('there') }},
+
+Thank you for registering with Brightloop. Please confirm that {{ email }} is your email address by visiting the following link:
+
+{{ frontend_url }}/verify-email?token={{ token }}
+
+This verification link will expire in 24 hours.
+
+If you did not create a Brightloop account, please ignore this email.
+---
+Brightloop Software Inc. | support@brightloop.software

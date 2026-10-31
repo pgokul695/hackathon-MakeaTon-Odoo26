@@ -26,6 +26,108 @@ class AppError(Exception):
         self.details = details
 
 
+class AuthenticationError(AppError):
+    def __init__(self, message: str = "Invalid credentials", details: Any = None):
+        super().__init__(
+            message=message,
+            code="AUTHENTICATION_FAILED",
+            status_code=401,
+            details=details,
+        )
+
+
+class AccountLockedError(AppError):
+    def __init__(
+        self,
+        message: str = "Too many failed attempts. Please try again later.",
+        details: Any = None,
+    ):
+        super().__init__(
+            message=message,
+            code="ACCOUNT_LOCKED",
+            status_code=401,
+            details=details,
+        )
+
+
+class ForbiddenError(AppError):
+    def __init__(
+        self,
+        message: str = "You do not have permission to perform this action",
+        details: Any = None,
+    ):
+        super().__init__(
+            message=message,
+            code="FORBIDDEN",
+            status_code=403,
+            details=details,
+        )
+
+
+class NotFoundError(AppError):
+    def __init__(self, message: str = "Resource not found", details: Any = None):
+        super().__init__(
+            message=message,
+            code="NOT_FOUND",
+            status_code=404,
+            details=details,
+        )
+
+
+class ConflictError(AppError):
+    def __init__(self, message: str = "Resource already exists", details: Any = None):
+        super().__init__(
+            message=message,
+            code="CONFLICT",
+            status_code=409,
+            details=details,
+        )
+
+
+class ValidationError(AppError):
+    def __init__(self, message: str = "Validation failed", details: Any = None):
+        super().__init__(
+            message=message,
+            code="VALIDATION_ERROR",
+            status_code=422,
+            details=details,
+        )
+
+
+class RateLimitExceededError(AppError):
+    def __init__(
+        self,
+        message: str = "Too many requests. Please try again later.",
+        details: Any = None,
+    ):
+        super().__init__(
+            message=message,
+            code="RATE_LIMIT_EXCEEDED",
+            status_code=429,
+            details=details,
+        )
+
+
+class TokenExpiredError(AppError):
+    def __init__(self, message: str = "Token has expired", details: Any = None):
+        super().__init__(
+            message=message,
+            code="TOKEN_EXPIRED",
+            status_code=401,
+            details=details,
+        )
+
+
+class TokenInvalidError(AppError):
+    def __init__(self, message: str = "Token is invalid", details: Any = None):
+        super().__init__(
+            message=message,
+            code="TOKEN_INVALID",
+            status_code=401,
+            details=details,
+        )
+
+
 def _extract_request_id(request: Request) -> str:
     return getattr(request.state, "request_id", None) or get_current_request_id() or "unknown"
 

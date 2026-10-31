@@ -49,10 +49,13 @@ class Settings(BaseSettings):
     # Currency
     DEFAULT_CURRENCY: str = "INR"
 
-    # Future Phase Placeholders
-    JWT_SECRET: str = ""
+    # Phase 1: Authentication & Email
+    JWT_SECRET: str = "dev_secret_key_change_in_production"
     RESEND_API_KEY: str = ""
-    EMAIL_FROM: str = ""
+    EMAIL_FROM: str = "Brightloop <billing@brightloop.software>"
+    EMAIL_REPLY_TO: str = "support@brightloop.software"
+    ADMIN_EMAIL: str = ""
+    ADMIN_PASSWORD: str = ""
     STRIPE_SECRET_KEY: str = ""
     STRIPE_WEBHOOK_SECRET: str = ""
 

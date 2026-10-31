@@ -14,9 +14,13 @@ from sqlalchemy.pool import StaticPool
 os.environ["ENVIRONMENT"] = "test"
 os.environ["DATABASE_URL"] = "sqlite:///:memory:"
 
+from app.core.rate_limit import rate_limiter
+from app.core.security import create_access_token, hash_password
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import create_app
+from app.models.user import User, UserRole
+from app.repositories import user_repo
 
 # SQLite in-memory engine for fast, isolated test execution
 test_engine = create_engine(
@@ -63,3 +67,45 @@ def client(db_session: Session) -> Generator[TestClient, None, None]:
         yield test_client
 
     app.dependency_overrides.clear()
+
+
+@pytest.fixture(autouse=True)
+def reset_rate_limits():
+    rate_limiter.reset()
+    yield
+    rate_limiter.reset()
+
+
+@pytest.fixture
+def make_user(db_session: Session):
+    def _make(
+        email: str = "test@brightloop.software",
+        role: UserRole = UserRole.CUSTOMER,
+        password: str = "P@ssword123",
+        is_active: bool = True,
+        full_name: str = "Test User",
+    ) -> User:
+        user = user_repo.create_user(
+            session=db_session,
+            email=email,
+            password_hash=hash_password(password),
+            full_name=full_name,
+            role=role,
+            is_active=is_active,
+            email_verified_at=None,
+        )
+        if role == UserRole.CUSTOMER:
+            user_repo.create_customer_profile(session=db_session, user_id=user.id)
+        db_session.commit()
+        return user
+
+    return _make
+
+
+@pytest.fixture
+def auth_headers():
+    def _headers(user: User) -> dict[str, str]:
+        token = create_access_token(user.id, user.role.value)
+        return {"Authorization": f"Bearer {token}"}
+
+    return _headers

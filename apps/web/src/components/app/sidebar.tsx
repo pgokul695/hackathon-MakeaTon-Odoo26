@@ -19,6 +19,8 @@ import {
   Tag,
   Users,
 } from "lucide-react";
+
+import { useAuth } from "@/providers/auth-provider";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -28,22 +30,31 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-export const navItems = [
-  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Customers", href: "/customers", icon: Users },
-  { label: "Subscriptions", href: "/subscriptions", icon: Repeat },
+export interface NavItem {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  permission?: string | null;
+}
+
+export const navItems: NavItem[] = [
+  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, permission: null },
+  { label: "Customers", href: "/customers", icon: Users, permission: "subscription:read" },
+  { label: "Subscriptions", href: "/subscriptions", icon: Repeat, permission: "subscription:read" },
   {
     label: "Quotation templates",
     href: "/quotation-templates",
     icon: FileText,
+    permission: "template:read",
   },
-  { label: "Invoices", href: "/invoices", icon: Receipt },
-  { label: "Payments", href: "/payments", icon: CreditCard },
-  { label: "Products", href: "/products", icon: Package },
-  { label: "Plans", href: "/plans", icon: Layers },
-  { label: "Taxes", href: "/taxes", icon: Percent },
-  { label: "Discounts", href: "/discounts", icon: Tag },
-  { label: "Settings", href: "/settings", icon: Settings },
+  { label: "Invoices", href: "/invoices", icon: Receipt, permission: "invoice:read" },
+  { label: "Payments", href: "/payments", icon: CreditCard, permission: "payment:read" },
+  { label: "Products", href: "/products", icon: Package, permission: "product:read" },
+  { label: "Plans", href: "/plans", icon: Layers, permission: "plan:read" },
+  { label: "Taxes", href: "/taxes", icon: Percent, permission: "tax:read" },
+  { label: "Discounts", href: "/discounts", icon: Tag, permission: "discount:read" },
+  { label: "Team", href: "/settings/team", icon: Users, permission: "user:manage" },
+  { label: "Settings", href: "/settings", icon: Settings, permission: null },
 ];
 
 interface SidebarProps {
@@ -62,6 +73,12 @@ export function Sidebar({
   className,
 }: SidebarProps) {
   const pathname = usePathname();
+  const { hasPermission } = useAuth();
+
+  const visibleNavItems = navItems.filter((item) => {
+    if (!item.permission) return true;
+    return hasPermission(item.permission);
+  });
 
   return (
     <TooltipProvider delayDuration={100}>
@@ -70,7 +87,7 @@ export function Sidebar({
         className={cn(
           "flex flex-col border-r border-border bg-surface transition-all duration-200 select-none",
           isMobileDrawer ? "w-full h-full" : collapsed ? "w-16" : "w-60",
-          className,
+          className
         )}
       >
         {/* Brand Header */}
@@ -108,9 +125,9 @@ export function Sidebar({
           )}
         </div>
 
-        {/* Navigation Items */}
+        {/* Navigation Items (Filtered by RBAC permission) */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden p-2 space-y-1">
-          {navItems.map((item) => {
+          {visibleNavItems.map((item) => {
             const Icon = item.icon;
             const isActive =
               pathname === item.href ||
@@ -128,13 +145,13 @@ export function Sidebar({
                     : "text-text-muted hover:bg-surface-raised hover:text-text",
                   collapsed &&
                     !isMobileDrawer &&
-                    "justify-center px-0 h-9 w-9 mx-auto",
+                    "justify-center px-0 h-9 w-9 mx-auto"
                 )}
               >
                 <Icon
                   className={cn(
                     "h-4 w-4 shrink-0",
-                    isActive ? "text-primary" : "text-text-muted",
+                    isActive ? "text-primary" : "text-text-muted"
                   )}
                 />
                 {(!collapsed || isMobileDrawer) && (
@@ -173,7 +190,7 @@ export function Sidebar({
                     : "text-text-muted hover:bg-surface-raised hover:text-text",
                   collapsed &&
                     !isMobileDrawer &&
-                    "justify-center px-0 h-9 w-9 mx-auto",
+                    "justify-center px-0 h-9 w-9 mx-auto"
                 )}
               >
                 <Sparkles className="h-4 w-4 shrink-0 text-primary" />

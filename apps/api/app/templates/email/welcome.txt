@@ -1,0 +1,12 @@
+Welcome to Brightloop
+
+Hello {{ name | default('there') }},
+
+Your account with Brightloop Software is ready. You now have access to your customer portal where you can view active subscriptions, download invoices, update payment methods, and manage account details.
+
+Access your portal here:
+{{ frontend_url }}/portal
+
+If you have questions, please reach out to our team at support@brightloop.software.
+---
+Brightloop Software Inc. | support@brightloop.software

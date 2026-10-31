@@ -1,0 +1,14 @@
+You've been invited to join Brightloop
+
+Hello {{ name | default('there') }},
+
+{{ inviter_name | default('An administrator') }} has invited you to join the internal Brightloop team as a {{ role | default('staff') }} member.
+
+To accept your invitation and activate your account, please visit:
+{{ frontend_url }}/accept-invite?token={{ token }}
+
+This invitation link will expire in 7 days.
+
+If you were not expecting this invitation, you can safely ignore this email.
+---
+Brightloop Software Inc. | support@brightloop.software
