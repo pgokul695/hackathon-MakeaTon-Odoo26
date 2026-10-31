@@ -1,0 +1,141 @@
+import http
+from typing import Any
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from app.core.logging import get_current_request_id, logger
+
+
+class AppError(Exception):
+    """Base application exception with explicit error code, message, and HTTP status."""
+
+    def __init__(
+        self,
+        message: str,
+        code: str = "APPLICATION_ERROR",
+        status_code: int = 400,
+        details: Any = None,
+    ):
+        super().__init__(message)
+        self.message = message
+        self.code = code
+        self.status_code = status_code
+        self.details = details
+
+
+def _extract_request_id(request: Request) -> str:
+    return getattr(request.state, "request_id", None) or get_current_request_id() or "unknown"
+
+
+def build_error_envelope(
+    code: str,
+    message: str,
+    details: Any = None,
+    request_id: str = "unknown",
+) -> dict[str, Any]:
+    return {
+        "error": {
+            "code": code,
+            "message": message,
+            "details": details,
+            "request_id": request_id,
+        }
+    }
+
+
+def register_error_handlers(app: FastAPI) -> None:
+    """Register uniform error handlers for all exceptions."""
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_exception_handler(
+        request: Request, exc: RequestValidationError
+    ) -> JSONResponse:
+        req_id = _extract_request_id(request)
+        logger.warning(
+            f"Validation error on {request.method} {request.url.path}: {exc.errors()}",
+            extra={"request_id": req_id, "errors": exc.errors()},
+        )
+        return JSONResponse(
+            status_code=422,
+            content=build_error_envelope(
+                code="VALIDATION_ERROR",
+                message="Request validation failed",
+                details=exc.errors(),
+                request_id=req_id,
+            ),
+            headers={"X-Request-ID": req_id},
+        )
+
+    @app.exception_handler(AppError)
+    async def app_error_handler(request: Request, exc: AppError) -> JSONResponse:
+        req_id = _extract_request_id(request)
+        logger.warning(
+            f"Application error on {request.method} {request.url.path}: [{exc.code}] {exc.message}",
+            extra={"request_id": req_id, "code": exc.code},
+        )
+        return JSONResponse(
+            status_code=exc.status_code,
+            content=build_error_envelope(
+                code=exc.code,
+                message=exc.message,
+                details=exc.details,
+                request_id=req_id,
+            ),
+            headers={"X-Request-ID": req_id},
+        )
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_exception_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
+        req_id = _extract_request_id(request)
+        try:
+            status_phrase = http.HTTPStatus(exc.status_code).name
+        except ValueError:
+            status_phrase = f"HTTP_{exc.status_code}"
+
+        details: Any = None
+        message = exc.detail
+        if isinstance(exc.detail, dict):
+            code = exc.detail.get("code", status_phrase)
+            message = exc.detail.get("message", "An HTTP error occurred")
+            details = exc.detail.get("details", None)
+        else:
+            code = status_phrase
+
+        logger.info(
+            f"HTTP {exc.status_code} on {request.method} {request.url.path}: {message}",
+            extra={"request_id": req_id, "status_code": exc.status_code, "code": code},
+        )
+        return JSONResponse(
+            status_code=exc.status_code,
+            content=build_error_envelope(
+                code=code,
+                message=str(message),
+                details=details,
+                request_id=req_id,
+            ),
+            headers={"X-Request-ID": req_id},
+        )
+
+    @app.exception_handler(Exception)
+    async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+        req_id = _extract_request_id(request)
+        # Log the full exception with stack trace internally - NEVER leak to client
+        logger.exception(
+            f"Unhandled server exception on {request.method} {request.url.path}: {exc}",
+            extra={"request_id": req_id},
+        )
+        return JSONResponse(
+            status_code=500,
+            content=build_error_envelope(
+                code="INTERNAL_SERVER_ERROR",
+                message=(
+                    "An unexpected error occurred. Please contact support if the issue persists."
+                ),
+                details=None,
+                request_id=req_id,
+            ),
+            headers={"X-Request-ID": req_id},
+        )
