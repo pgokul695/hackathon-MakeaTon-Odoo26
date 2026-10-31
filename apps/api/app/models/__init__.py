@@ -1,5 +1,6 @@
 from app.models.audit import AuditLog
 from app.models.customer import Customer
+from app.models.dashboard import DailyMetrics, ReminderLog
 from app.models.discount import (
     Discount,
     DiscountAppliesTo,
@@ -9,6 +10,28 @@ from app.models.discount import (
 )
 from app.models.email import EmailOutbox, EmailStatus
 from app.models.invitation import Invitation
+from app.models.invoice import (
+    AppSetting,
+    BillingRun,
+    BillingRunItem,
+    CompanyProfile,
+    DiscountRedemption,
+    Invoice,
+    InvoiceCounter,
+    InvoiceEvent,
+    InvoiceLine,
+    InvoiceLineTax,
+    InvoiceStatus,
+)
+from app.models.payment import (
+    Payment,
+    PaymentLink,
+    PaymentMethod,
+    PaymentReview,
+    PaymentReviewStatus,
+    PaymentStatus,
+    StripeEvent,
+)
 from app.models.payment_term import PaymentTerm
 from app.models.plan import BillingPeriod, Plan, PlanAvailability
 from app.models.product import Product, ProductType, ProductVariant
@@ -69,4 +92,27 @@ __all__ = [
     "SubscriptionLine",
     "SubscriptionLineVariant",
     "SubscriptionEvent",
+    # Invoicing & Billing (Phase 4)
+    "Invoice",
+    "InvoiceStatus",
+    "InvoiceLine",
+    "InvoiceLineTax",
+    "InvoiceEvent",
+    "InvoiceCounter",
+    "DiscountRedemption",
+    "BillingRun",
+    "BillingRunItem",
+    "CompanyProfile",
+    "AppSetting",
+    # Payments & Stripe (Phase 5)
+    "Payment",
+    "PaymentMethod",
+    "PaymentStatus",
+    "PaymentLink",
+    "StripeEvent",
+    "PaymentReview",
+    "PaymentReviewStatus",
+    # Dashboard & Reminders (Phase 7)
+    "DailyMetrics",
+    "ReminderLog",
 ]

@@ -1,0 +1,15 @@
+Payment Receipt
+Brightloop Software
+
+Hello {{ customer_name | default('Valued Customer') }},
+
+We have received and recorded your payment of {{ currency }} {{ amount }} towards invoice {{ invoice_number }}.
+
+Invoice Number: {{ invoice_number }}
+Payment Date: {{ payment_date }}
+Payment Method: {{ method }}
+Reference: {{ reference }}
+Amount Paid: {{ currency }} {{ amount }}
+Remaining Balance: {{ currency }} {{ remaining_balance }}
+
+Thank you for your business.

@@ -18,6 +18,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import Select
 from sqlalchemy.orm import Session
 
+from app.core.clock import Clock, system_clock
 from app.core.config import settings
 from app.core.errors import AuthenticationError, ForbiddenError
 from app.core.pagination import get_keyset_params  # noqa: F401
@@ -28,6 +29,11 @@ from app.models.user import User, UserRole
 from app.repositories import user_repo
 
 security_scheme = HTTPBearer(auto_error=False)
+
+
+def get_clock() -> Clock:
+    """Dependency that returns the injectable system clock."""
+    return system_clock
 
 
 def get_current_user(

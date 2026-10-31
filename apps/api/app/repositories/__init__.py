@@ -6,7 +6,9 @@ from app.repositories.audit_repo import AuditRepository
 from app.repositories.customer_repo import CustomerRepository, customer_repo
 from app.repositories.discount_repo import DiscountRepository, discount_repo
 from app.repositories.invitation_repo import InvitationRepository, invitation_repo
+from app.repositories.invoice_repo import InvoiceRepository, invoice_repo
 from app.repositories.outbox_repo import OutboxRepository, outbox_repo
+from app.repositories.payment_repo import PaymentRepository, payment_repo
 from app.repositories.payment_term_repo import PaymentTermRepository, payment_term_repo
 from app.repositories.plan_repo import PlanRepository, plan_repo
 from app.repositories.product_repo import ProductRepository, product_repo
@@ -26,7 +28,9 @@ __all__ = [
     "CustomerRepository",
     "DiscountRepository",
     "InvitationRepository",
+    "InvoiceRepository",
     "OutboxRepository",
+    "PaymentRepository",
     "PaymentTermRepository",
     "PlanRepository",
     "ProductRepository",
@@ -39,7 +43,9 @@ __all__ = [
     "customer_repo",
     "discount_repo",
     "invitation_repo",
+    "invoice_repo",
     "outbox_repo",
+    "payment_repo",
     "payment_term_repo",
     "plan_repo",
     "product_repo",

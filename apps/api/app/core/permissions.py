@@ -50,6 +50,7 @@ class Permission(StrEnum):
     # Payments & Finance
     PAYMENT_READ = "payment:read"
     PAYMENT_RECORD = "payment:record"
+    PAYMENT_VOID = "payment:void"
     REPORT_READ = "report:read"
 
     # Customer Portal

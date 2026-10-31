@@ -1,0 +1,14 @@
+Payment Link for Invoice {{ invoice_number }}
+Brightloop Software
+
+Hello {{ customer_name | default('Valued Customer') }},
+
+An online payment link has been generated for your outstanding invoice {{ invoice_number }}.
+
+Invoice Number: {{ invoice_number }}
+Due Date: {{ due_date }}
+Amount Due: {{ currency }} {{ amount_due }}
+
+Pay Online: {{ payment_link_url }}
+
+Thank you for your business.

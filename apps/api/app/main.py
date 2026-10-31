@@ -63,6 +63,10 @@ def create_app() -> FastAPI:
     # 4. Mount API v1 Routers
     app.include_router(api_v1_router, prefix="/api/v1")
 
+    @app.get("/health", tags=["Health"])
+    def root_health():
+        return {"status": "ok"}
+
     return app
 
 

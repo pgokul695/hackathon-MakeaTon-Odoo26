@@ -207,6 +207,54 @@ Running the seed command multiple times is safe and changes nothing if records a
 1. **Pure Functional Domain**: The pricing engine is decoupled from database models and network I/O, facilitating 100% testable deterministic calculations across quotation previews, subscriptions, and invoicing.
 2. **Exact Decimal Arithmetic**: Uses Python `Decimal` and `ROUND_HALF_UP` to two decimal places per line item. Grand totals are the exact sum of rounded line amounts.
 3. **Inclusive & Exclusive Tax Resolution**: Handles mixed taxes per line item. Inclusive base: $\text{Base} = \frac{\text{Gross}}{1 + \sum r_i}$.
-4. **Pre-Tax Discounts**: Discounts apply before tax. Line-level discounts apply to eligible products; subscription-level discounts apply across the order subtotal. Best-wins rule with deterministic tie-breaking (highest savings, oldest start date, lowest ID). Recurring plan fees are exempt from discounts.
+4. **Pre-Tax Discounts**: Discounts apply before tax. Line-level discounts apply to eligible products; subscription-level discounts apply across the order subtotal. Best-wins rule with deterministic tie-breaking.
+
+---
+
+## Phases 3-8: Subscriptions, Invoicing, Payments, Portal & Dashboard
+
+### 1. Subscription Lifecycle & Automated Invoicing
+- **State Machine**: `Draft` &rarr; `Quotation` &rarr; `Active` &rarr; `Paused` &rarr; `Closed` / `Expired`.
+- **Automated Billing Run**: Daily worker job queries subscriptions where `next_billing_date <= today`, creates confirmed invoices, increments billing cycle, and enqueues tax invoice PDFs with GST calculation via WeasyPrint.
+
+### 2. Payments & Stripe Integration (Workstream A)
+- **Multi-Method Ledger**: Records card payments via Stripe alongside offline bank transfers, cash, and checks under atomic row locks (`FOR UPDATE`).
+- **Overpayment Prevention**: Payments cannot exceed `amount_due`. Invoices transition to `Paid` automatically when balance hits 0.
+- **Stripe Test Mode**: Generates self-service checkout links, handles webhooks idempotently, and routes discrepancies to the staff **Needs Review** queue (`/payments`).
+
+### 3. Customer Self-Service Portal (Workstream B)
+- Accessible at `/portal` for authenticated customer accounts.
+- **Owner Scoping 404 Security**: Accessing unauthorized customer resources returns `404 Not Found` (never 403). Draft invoices are completely hidden.
+- Customers can accept quotations, self-service pause/resume/renew subscriptions, download invoice PDFs, view transaction receipts, and click "Pay Now" with Stripe.
+
+### 4. Finance & Operations Dashboard (Workstream C)
+- Live staff analytics at `/dashboard`:
+  - 6 KPI StatCards: MRR, Invoiced Billings, Collections, Collection Rate %, Overdue Balance, and Active Subscriptions.
+  - Interactive Recharts: Billed vs. Collected Area Chart, Receivables Ageing Bars, Payment Methods Donut, and Plan Mix.
+  - Actionable Overdue Invoices table with rate-limited reminder dunning emails.
+
+---
+
+## Demo & Testing Credentials
+
+| Role | Username / Email | Password | Access Area |
+| :--- | :--- | :--- | :--- |
+| **System Admin** | `admin@brightloop.software` *(or `admin@gokulp.online`)* | `BrightloopAdmin@2026!` | Staff Web (`http://localhost:3000/dashboard`) |
+| **Customer Portal** | `peter@initech.com` | `CustomerPortal@2026!` | Customer Portal (`http://localhost:3000/portal`) |
+
+---
+
+## Verification & Benchmarks
+
+```bash
+# 1. Run all 209 backend unit & integration tests
+make test
+
+# 2. Run automated performance benchmark (p95 < 2s SLA proof)
+make perf
+
+# 3. Simulate a Stripe payment on an invoice
+PYTHONPATH=apps/api apps/api/.venv/bin/python -m app.cli stripe-simulate-payment <INVOICE_UUID>
+```
 
 

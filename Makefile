@@ -71,3 +71,7 @@ preview-emails:
 	@echo "==> Rendering email previews to dist/email_previews..."
 	PYTHONPATH=apps/api apps/api/.venv/bin/python -m app.cli preview-emails
 
+perf:
+	@echo "==> Running Performance & Latency Benchmark..."
+	PYTHONPATH=apps/api apps/api/.venv/bin/python apps/api/scripts/perf_test.py
+

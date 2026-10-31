@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice {{ invoice.number or 'Draft' }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm;
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-size: 9pt;
+        color: #71717a;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #18181b;
+      margin: 0;
+      padding: 0;
+      font-size: 10pt;
+      line-height: 1.4;
+      position: relative;
+    }
+    /* Watermark Stamp */
+    .watermark {
+      position: absolute;
+      top: 35%;
+      left: 20%;
+      transform: rotate(-30deg);
+      font-size: 55pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      padding: 10px 30px;
+      border: 6px solid;
+      border-radius: 12px;
+      opacity: 0.18;
+      z-index: 1000;
+      pointer-events: none;
+    }
+    .watermark-draft {
+      color: #71717a;
+      border-color: #71717a;
+    }
+    .watermark-paid {
+      color: #16a34a;
+      border-color: #16a34a;
+    }
+    .watermark-cancelled {
+      color: #dc2626;
+      border-color: #dc2626;
+    }
+
+    .header-table {
+      width: 100%;
+      margin-bottom: 25px;
+      border-collapse: collapse;
+    }
+    .company-title {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #09090b;
+      margin: 0 0 4px 0;
+    }
+    .company-meta {
+      font-size: 8.5pt;
+      color: #71717a;
+      line-height: 1.3;
+    }
+    .invoice-title {
+      font-size: 22pt;
+      font-weight: 800;
+      text-align: right;
+      color: #09090b;
+      margin: 0 0 4px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .invoice-number {
+      font-size: 11pt;
+      font-weight: 600;
+      text-align: right;
+      color: #2563eb;
+      margin: 0;
+    }
+
+    .meta-box {
+      width: 100%;
+      margin-bottom: 25px;
+      border-collapse: collapse;
+    }
+    .meta-col {
+      width: 50%;
+      vertical-align: top;
+    }
+    .section-label {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #71717a;
+      margin-bottom: 4px;
+    }
+    .party-name {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #09090b;
+      margin: 0 0 2px 0;
+    }
+    .party-meta {
+      font-size: 9pt;
+      color: #3f3f46;
+      line-height: 1.3;
+    }
+
+    .date-grid {
+      text-align: right;
+      font-size: 9pt;
+    }
+    .date-row {
+      margin-bottom: 3px;
+    }
+    .date-label {
+      color: #71717a;
+      font-weight: 500;
+    }
+    .date-val {
+      font-weight: 600;
+      color: #18181b;
+    }
+
+    /* Items Table */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+    }
+    .items-table th {
+      background-color: #f4f4f5;
+      color: #27272a;
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 8px 10px;
+      border-top: 1px solid #e4e4e7;
+      border-bottom: 1px solid #e4e4e7;
+    }
+    .items-table td {
+      padding: 10px;
+      border-bottom: 1px solid #f4f4f5;
+      font-size: 9pt;
+      vertical-align: top;
+    }
+    .text-right {
+      text-align: right;
+    }
+    .text-center {
+      text-align: center;
+    }
+
+    /* Totals */
+    .totals-wrapper {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .totals-table {
+      width: 45%;
+      margin-left: auto;
+      border-collapse: collapse;
+    }
+    .totals-table td {
+      padding: 4px 8px;
+      font-size: 9pt;
+    }
+    .totals-table .total-label {
+      color: #71717a;
+      text-align: right;
+    }
+    .totals-table .total-val {
+      text-align: right;
+      font-weight: 600;
+      color: #18181b;
+    }
+    .totals-table .grand-row td {
+      border-top: 2px solid #18181b;
+      padding-top: 8px;
+      font-size: 11pt;
+      font-weight: 700;
+      color: #09090b;
+    }
+    .totals-table .due-row td {
+      background-color: #fafafa;
+      border-radius: 4px;
+      font-size: 11pt;
+      font-weight: 700;
+      color: #2563eb;
+      padding: 6px 8px;
+    }
+
+    .notes-section {
+      margin-top: 30px;
+      padding-top: 15px;
+      border-top: 1px solid #e4e4e7;
+      font-size: 8.5pt;
+      color: #71717a;
+    }
+  </style>
+</head>
+<body>
+  {% if invoice.status == 'draft' %}
+    <div class="watermark watermark-draft">DRAFT</div>
+  {% elif invoice.status == 'paid' %}
+    <div class="watermark watermark-paid">PAID</div>
+  {% elif invoice.status == 'cancelled' %}
+    <div class="watermark watermark-cancelled">CANCELLED</div>
+  {% endif %}
+
+  <!-- Header -->
+  <table class="header-table">
+    <tr>
+      <td style="vertical-align: top;">
+        <h1 class="company-title">Brightloop Software Ltd.</h1>
+        <div class="company-meta">
+          GSTIN: 29AABCU9603R1ZM<br>
+          Brigade Tech Gardens, Outer Ring Road, Bengaluru, KA 560037<br>
+          billing@brightloop.io | +91 80 4123 4567
+        </div>
+      </td>
+      <td style="vertical-align: top; text-align: right;">
+        <div class="invoice-title">INVOICE</div>
+        <div class="invoice-number">{{ invoice.number or 'DRAFT' }}</div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Meta Box: Bill To & Dates -->
+  <table class="meta-box">
+    <tr>
+      <td class="meta-col">
+        <div class="section-label">Billed To</div>
+        <div class="party-name">{{ invoice.customer_name or 'Valued Customer' }}</div>
+        <div class="party-meta">
+          {% if invoice.customer_email %}Email: {{ invoice.customer_email }}<br>{% endif %}
+          {% if invoice.customer_tax_id %}GSTIN / Tax ID: {{ invoice.customer_tax_id }}<br>{% endif %}
+          {% if invoice.customer_billing_address %}
+            {{ invoice.customer_billing_address.get('line1', '') }}<br>
+            {{ invoice.customer_billing_address.get('city', '') }}, {{ invoice.customer_billing_address.get('state', '') }} {{ invoice.customer_billing_address.get('postal_code', '') }}
+          {% endif %}
+        </div>
+      </td>
+      <td class="meta-col">
+        <div class="date-grid">
+          <div class="date-row">
+            <span class="date-label">Issue Date: </span>
+            <span class="date-val">{{ invoice.issue_date }}</span>
+          </div>
+          <div class="date-row">
+            <span class="date-label">Due Date: </span>
+            <span class="date-val">{{ invoice.due_date }}</span>
+          </div>
+          {% if invoice.period_start and invoice.period_end %}
+          <div class="date-row">
+            <span class="date-label">Billing Period: </span>
+            <span class="date-val">{{ invoice.period_start }} to {{ invoice.period_end }}</span>
+          </div>
+          {% endif %}
+          <div class="date-row">
+            <span class="date-label">Status: </span>
+            <span class="date-val" style="text-transform: uppercase;">{{ invoice.status }}</span>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Items Table -->
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th style="text-align: left; width: 45%;">Description</th>
+        <th class="text-right" style="width: 10%;">Qty</th>
+        <th class="text-right" style="width: 15%;">Unit Price</th>
+        <th class="text-right" style="width: 15%;">Taxes</th>
+        <th class="text-right" style="width: 15%;">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in invoice.lines %}
+      <tr>
+        <td>
+          <strong>{{ line.description }}</strong>
+        </td>
+        <td class="text-right">{{ line.quantity }}</td>
+        <td class="text-right">{{ invoice.currency }} {{ line.unit_price }}</td>
+        <td class="text-right">{{ invoice.currency }} {{ line.tax_amount }}</td>
+        <td class="text-right">{{ invoice.currency }} {{ line.total_amount }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Totals Table -->
+  <div class="totals-wrapper">
+    <table class="totals-table">
+      <tr>
+        <td class="total-label">Subtotal:</td>
+        <td class="total-val">{{ invoice.currency }} {{ invoice.subtotal }}</td>
+      </tr>
+      {% if invoice.discount_total and invoice.discount_total != '0.00' %}
+      <tr>
+        <td class="total-label">Discounts:</td>
+        <td class="total-val" style="color: #16a34a;">- {{ invoice.currency }} {{ invoice.discount_total }}</td>
+      </tr>
+      {% endif %}
+      <tr>
+        <td class="total-label">Taxes:</td>
+        <td class="total-val">{{ invoice.currency }} {{ invoice.tax_total }}</td>
+      </tr>
+      <tr class="grand-row">
+        <td class="total-label">Grand Total:</td>
+        <td class="total-val">{{ invoice.currency }} {{ invoice.grand_total }}</td>
+      </tr>
+      <tr>
+        <td class="total-label">Amount Paid:</td>
+        <td class="total-val">{{ invoice.currency }} {{ invoice.amount_paid }}</td>
+      </tr>
+      <tr class="due-row">
+        <td class="total-label">Amount Due:</td>
+        <td class="total-val">{{ invoice.currency }} {{ invoice.amount_due }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Notes and Payment Info -->
+  <div class="notes-section">
+    <strong>Payment Details & Notes:</strong><br>
+    Bank: HDFC Bank | A/C: 50200012345678 | IFSC: HDFC0001234<br>
+    {% if invoice.payment_link_url and invoice.status == 'confirmed' %}
+    Online Payment Link: {{ invoice.payment_link_url }}<br>
+    {% endif %}
+    Thank you for choosing Brightloop Software. All invoices are subject to our terms of service.
+  </div>
+</body>
+</html>

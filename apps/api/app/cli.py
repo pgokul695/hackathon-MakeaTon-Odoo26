@@ -578,6 +578,37 @@ def seed_demo_command(args: argparse.Namespace) -> None:
         seed_demo_data(session)
 
 
+def stripe_simulate_payment_command(args: argparse.Namespace) -> None:
+    import uuid
+
+    from app.services.stripe_service import stripe_service
+
+    invoice_id = uuid.UUID(args.invoice_id)
+    with SessionLocal() as db:
+        res = stripe_service.simulate_payment(db, invoice_id)
+        print(f"Simulation result: {res}")
+
+
+def backfill_metrics_command(args: argparse.Namespace) -> None:
+    from app.core.clock import clock
+    from app.services.dashboard_service import dashboard_service
+
+    days = getattr(args, "days", 180) or 180
+    today = clock.today()
+    start = today - timedelta(days=days)
+    with SessionLocal() as db:
+        cnt = dashboard_service.backfill_daily_metrics(db, start, today)
+        print(f"Successfully backfilled {cnt} days of metrics from {start} to {today}")
+
+
+def send_reminders_command(_args: argparse.Namespace) -> None:
+    from app.services.reminder_service import reminder_service
+
+    with SessionLocal() as db:
+        cnt = reminder_service.send_overdue_reminders(db)
+        print(f"Sent {cnt} overdue reminders")
+
+
 def seed_bulk_command(args: argparse.Namespace) -> None:
     if settings.ENVIRONMENT == "production" and not getattr(args, "force", False):
         print("ERROR: Refusing to run bulk seed in production without --force.", file=sys.stderr)
@@ -591,6 +622,7 @@ def seed_bulk_command(args: argparse.Namespace) -> None:
     customers_count = getattr(args, "customers", 2000) or 2000
     subscriptions_count = getattr(args, "subscriptions", 5000) or 5000
     seed_val = getattr(args, "seed", 42) or 42
+    history_months = getattr(args, "billing_history_months", 6) or 6
 
     with SessionLocal() as session:
         seed_bulk_data(
@@ -598,6 +630,7 @@ def seed_bulk_command(args: argparse.Namespace) -> None:
             num_customers=customers_count,
             num_subscriptions=subscriptions_count,
             random_seed=seed_val,
+            billing_history_months=history_months,
         )
 
 
@@ -662,6 +695,12 @@ def main() -> None:
         help="Number of subscriptions to seed (default: 5000)",
     )
     bulk_parser.add_argument(
+        "--billing-history-months",
+        type=int,
+        default=6,
+        help="Months of simulated billing and payment history (default: 6)",
+    )
+    bulk_parser.add_argument(
         "--seed", type=int, default=42, help="Deterministic random seed (default: 42)"
     )
     bulk_parser.add_argument(
@@ -672,6 +711,31 @@ def main() -> None:
     subparsers.add_parser(
         "run-lifecycle",
         help="Run subscription lifecycle worker jobs (activate due, auto-close expired)",
+    )
+
+    # stripe-simulate-payment
+    stripe_sim_parser = subparsers.add_parser(
+        "stripe-simulate-payment",
+        help="Simulate a signed Stripe webhook payment for an invoice",
+    )
+    stripe_sim_parser.add_argument("invoice_id", help="UUID of confirmed invoice to pay")
+
+    # backfill-metrics
+    metrics_parser = subparsers.add_parser(
+        "backfill-metrics",
+        help="Backfill daily_metrics snapshot table from historical data",
+    )
+    metrics_parser.add_argument(
+        "--days",
+        type=int,
+        default=180,
+        help="Number of days in the past to backfill (default: 180)",
+    )
+
+    # send-reminders
+    subparsers.add_parser(
+        "send-reminders",
+        help="Run automated overdue reminder notifications",
     )
 
     args = parser.parse_args()
@@ -687,6 +751,12 @@ def main() -> None:
         seed_bulk_command(args)
     elif args.command == "run-lifecycle":
         run_lifecycle_command(args)
+    elif args.command == "stripe-simulate-payment":
+        stripe_simulate_payment_command(args)
+    elif args.command == "backfill-metrics":
+        backfill_metrics_command(args)
+    elif args.command == "send-reminders":
+        send_reminders_command(args)
 
 
 if __name__ == "__main__":

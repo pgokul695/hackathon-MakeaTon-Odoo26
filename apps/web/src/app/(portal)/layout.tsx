@@ -45,6 +45,14 @@ export default function CustomerPortalLayout({
                   size="sm"
                   className="h-8 text-text-muted hover:text-text"
                 >
+                  <Link href="/portal">Overview</Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 text-text-muted hover:text-text"
+                >
                   <Link href="/portal/subscriptions">Subscriptions</Link>
                 </Button>
                 <Button
@@ -54,6 +62,14 @@ export default function CustomerPortalLayout({
                   className="h-8 text-text-muted hover:text-text"
                 >
                   <Link href="/portal/invoices">Invoices</Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 text-text-muted hover:text-text"
+                >
+                  <Link href="/portal/payments">Payments</Link>
                 </Button>
                 <Button
                   asChild

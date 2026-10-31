@@ -1,0 +1,42 @@
+{% extends "email/base.html" %}
+
+{% block content %}
+<h1 style="margin: 0 0 16px 0; font-size: 20px; font-weight: 600; color: #0c2a4d; line-height: 28px;">Payment Receipt</h1>
+
+<p style="margin: 0 0 16px 0;">Hello {{ customer_name | default('Valued Customer') }},</p>
+
+<p style="margin: 0 0 24px 0;">We have received and recorded your payment of <strong>{{ currency }} {{ amount }}</strong> towards invoice <strong>{{ invoice_number }}</strong>.</p>
+
+<div style="background-color: #f6f8fb; border: 1px solid #e1e7f0; border-radius: 6px; padding: 16px; margin: 0 0 24px 0;">
+  <table role="presentation" border="0" cellpadding="4" cellspacing="0" width="100%" style="font-size: 14px; color: #1e334d;">
+    <tr>
+      <td><strong>Invoice Number:</strong></td>
+      <td align="right">{{ invoice_number }}</td>
+    </tr>
+    <tr>
+      <td><strong>Payment Date:</strong></td>
+      <td align="right">{{ payment_date }}</td>
+    </tr>
+    <tr>
+      <td><strong>Payment Method:</strong></td>
+      <td align="right">{{ method }}</td>
+    </tr>
+    <tr>
+      <td><strong>Reference:</strong></td>
+      <td align="right">{{ reference }}</td>
+    </tr>
+    <tr>
+      <td><strong>Amount Paid:</strong></td>
+      <td align="right" style="font-size: 16px; font-weight: 600; color: #16a34a;">{{ currency }} {{ amount }}</td>
+    </tr>
+    <tr>
+      <td><strong>Remaining Balance:</strong></td>
+      <td align="right" style="font-weight: 600; color: {% if remaining_balance == '0.00' %}#16a34a{% else %}#dc2626{% endif %};">
+        {% if remaining_balance == '0.00' %}PAID IN FULL{% else %}{{ currency }} {{ remaining_balance }}{% endif %}
+      </td>
+    </tr>
+  </table>
+</div>
+
+<p style="margin: 0 0 8px 0; font-size: 13px; color: #5a6e85;">Thank you for your business. A receipt record has been saved to your portal account.</p>
+{% endblock %}

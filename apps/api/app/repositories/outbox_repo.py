@@ -12,25 +12,36 @@ from app.models.email import EmailOutbox, EmailStatus
 
 
 class OutboxRepository:
+    model = EmailOutbox
+
     def enqueue(
         self,
-        session: Session,
-        to_email: str,
-        template: str,
-        subject: str,
-        payload: dict,
+        session: Session | None = None,
+        to_email: str = "",
+        template: str = "",
+        subject: str = "",
+        payload: dict | None = None,
         scheduled_at: datetime | None = None,
+        reference_type: str | None = None,
+        reference_id: str | None = None,
+        *,
+        db: Session | None = None,
     ) -> EmailOutbox:
+        s = session if session is not None else db
+        if s is None:
+            raise ValueError("session or db is required for outbox enqueue")
         outbox_entry = EmailOutbox(
             to_email=to_email.strip().lower(),
             template=template,
             subject=subject,
-            payload=payload,
+            payload=payload or {},
             status=EmailStatus.PENDING,
             scheduled_at=scheduled_at or datetime.now(UTC),
+            reference_type=reference_type,
+            reference_id=reference_id,
         )
-        session.add(outbox_entry)
-        session.flush()
+        s.add(outbox_entry)
+        s.flush()
         return outbox_entry
 
     def fetch_pending_for_processing(

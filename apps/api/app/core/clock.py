@@ -58,6 +58,7 @@ class Clock:
 
 # Global system clock singleton
 system_clock = Clock()
+clock = system_clock
 
 
 def get_clock() -> Clock:

@@ -36,6 +36,32 @@ from app.schemas.invitation import (
     InvitationResponse,
     InviteStaffRequest,
 )
+from app.schemas.invoice import (
+    BulkConfirmRequest,
+    BulkConfirmResponse,
+    InvoiceCancelRequest,
+    InvoiceEventResponse,
+    InvoiceLineResponse,
+    InvoiceLineTaxResponse,
+    InvoiceListResponse,
+    InvoiceResponse,
+    InvoiceSummaryItem,
+    InvoiceSummaryResponse,
+    InvoiceTotalsByStatus,
+)
+from app.schemas.payment import (
+    PaymentCreateRequest,
+    PaymentLinkResponse,
+    PaymentListResponse,
+    PaymentMethodSummary,
+    PaymentResponse,
+    PaymentReviewListResponse,
+    PaymentReviewResolveRequest,
+    PaymentReviewResponse,
+    PaymentStatusSummary,
+    PaymentSummaryResponse,
+    PaymentVoidRequest,
+)
 from app.schemas.payment_term import (
     PaymentTermCreateRequest,
     PaymentTermResponse,
@@ -101,7 +127,6 @@ from app.schemas.user import (
     ChangePasswordRequest,
     CustomerProfileResponse,
     UpdateMeRequest,
-    UserListResponse,
     UserResponse,
 )
 
@@ -191,4 +216,28 @@ __all__ = [
     "LookupPlanItem",
     "LookupTaxItem",
     "CatalogLookupsResponse",
+    # Invoices (Phase 4)
+    "BulkConfirmRequest",
+    "BulkConfirmResponse",
+    "InvoiceCancelRequest",
+    "InvoiceEventResponse",
+    "InvoiceLineResponse",
+    "InvoiceLineTaxResponse",
+    "InvoiceListResponse",
+    "InvoiceResponse",
+    "InvoiceSummaryItem",
+    "InvoiceSummaryResponse",
+    "InvoiceTotalsByStatus",
+    # Payments (Phase 5)
+    "PaymentCreateRequest",
+    "PaymentLinkResponse",
+    "PaymentListResponse",
+    "PaymentMethodSummary",
+    "PaymentResponse",
+    "PaymentReviewListResponse",
+    "PaymentReviewResolveRequest",
+    "PaymentReviewResponse",
+    "PaymentStatusSummary",
+    "PaymentSummaryResponse",
+    "PaymentVoidRequest",
 ]

@@ -20,7 +20,8 @@ class AppError(Exception):
         status_code: int = 400,
         details: Any = None,
     ):
-        super().__init__(message)
+        display_msg = f"[{code}] {message}" if code and code not in message else message
+        super().__init__(display_msg)
         self.message = message
         self.code = code
         self.status_code = status_code
@@ -28,10 +29,15 @@ class AppError(Exception):
 
 
 class AuthenticationError(AppError):
-    def __init__(self, message: str = "Invalid credentials", details: Any = None):
+    def __init__(
+        self,
+        message: str = "Invalid credentials",
+        code: str = "AUTHENTICATION_FAILED",
+        details: Any = None,
+    ):
         super().__init__(
             message=message,
-            code="AUTHENTICATION_FAILED",
+            code=code,
             status_code=401,
             details=details,
         )
@@ -55,21 +61,27 @@ class ForbiddenError(AppError):
     def __init__(
         self,
         message: str = "You do not have permission to perform this action",
+        code: str = "FORBIDDEN",
         details: Any = None,
     ):
         super().__init__(
             message=message,
-            code="FORBIDDEN",
+            code=code,
             status_code=403,
             details=details,
         )
 
 
 class NotFoundError(AppError):
-    def __init__(self, message: str = "Resource not found", details: Any = None):
+    def __init__(
+        self,
+        message: str = "Resource not found",
+        code: str = "NOT_FOUND",
+        details: Any = None,
+    ):
         super().__init__(
             message=message,
-            code="NOT_FOUND",
+            code=code,
             status_code=404,
             details=details,
         )
@@ -91,10 +103,15 @@ class ConflictError(AppError):
 
 
 class ValidationError(AppError):
-    def __init__(self, message: str = "Validation failed", details: Any = None):
+    def __init__(
+        self,
+        message: str = "Validation failed",
+        code: str = "VALIDATION_ERROR",
+        details: Any = None,
+    ):
         super().__init__(
             message=message,
-            code="VALIDATION_ERROR",
+            code=code,
             status_code=422,
             details=details,
         )
@@ -124,6 +141,36 @@ class RateLimitExceededError(AppError):
             message=message,
             code="RATE_LIMIT_EXCEEDED",
             status_code=429,
+            details=details,
+        )
+
+
+class ServiceUnavailableError(AppError):
+    def __init__(
+        self,
+        message: str = "Service unavailable",
+        code: str = "SERVICE_UNAVAILABLE",
+        details: Any = None,
+    ):
+        super().__init__(
+            message=message,
+            code=code,
+            status_code=503,
+            details=details,
+        )
+
+
+class StripeNotConfiguredError(ServiceUnavailableError):
+    def __init__(
+        self,
+        message: str = (
+            "Stripe is not configured in this environment. Set STRIPE_SECRET_KEY to enable."
+        ),
+        details: Any = None,
+    ):
+        super().__init__(
+            message=message,
+            code="STRIPE_NOT_CONFIGURED",
             details=details,
         )
 

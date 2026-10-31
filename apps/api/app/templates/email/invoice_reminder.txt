@@ -1,0 +1,19 @@
+Payment Reminder: Invoice {{ invoice_number }}
+Brightloop Software
+
+Hello {{ customer_name | default('Valued Customer') }},
+
+{% if is_overdue %}
+Payment for invoice {{ invoice_number }} was due on {{ due_date }} and is currently overdue.
+{% else %}
+Payment for invoice {{ invoice_number }} is due on {{ due_date }}.
+{% endif %}
+
+Invoice Number: {{ invoice_number }}
+Due Date: {{ due_date }}
+Amount Due: {{ currency }} {{ amount_due }}
+{% if has_payment_link and payment_link_url %}
+Pay Online: {{ payment_link_url }}
+{% endif %}
+
+Thank you for your business.

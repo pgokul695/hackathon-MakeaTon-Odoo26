@@ -1,0 +1,16 @@
+Invoice {{ invoice_number }} from Brightloop Software
+
+Hello {{ customer_name | default('Valued Customer') }},
+
+Your invoice {{ invoice_number }} has been issued.
+
+Invoice Number: {{ invoice_number }}
+Issue Date: {{ issue_date }}
+Due Date: {{ due_date }}
+Grand Total: {{ currency }} {{ grand_total }}
+Amount Due: {{ currency }} {{ amount_due }}
+{% if has_payment_link and payment_link_url %}
+Pay Online: {{ payment_link_url }}
+{% endif %}
+
+Thank you for your business.

@@ -17,6 +17,8 @@ from app.core.clock import system_clock
 from app.core.security import hash_password
 from app.domain.pricing.engine import compute_unit_price
 from app.models.customer import Customer
+from app.models.invoice import Invoice, InvoiceStatus
+from app.models.payment import Payment, PaymentMethod, PaymentStatus
 from app.models.payment_term import PaymentTerm
 from app.models.plan import Plan
 from app.models.product import Product
@@ -591,6 +593,7 @@ def seed_bulk_data(
     num_customers: int = 2000,
     num_subscriptions: int = 5000,
     random_seed: int = 42,
+    billing_history_months: int = 6,
 ) -> None:
     """
     Seeds large-scale benchmark data deterministically:
@@ -617,9 +620,7 @@ def seed_bulk_data(
         .scalars()
         .all()
     )
-    terms = list(
-        session.execute(select(PaymentTerm).where(PaymentTerm.is_active)).scalars().all()
-    )
+    terms = list(session.execute(select(PaymentTerm).where(PaymentTerm.is_active)).scalars().all())
 
     if not plans or not products or not terms:
         print("Error: Missing catalog prerequisites. Run seed-catalog first.")
@@ -720,9 +721,7 @@ def seed_bulk_data(
     subs_to_create = max(0, num_subscriptions - existing_sub_count)
 
     if subs_to_create == 0:
-        print(
-            f"Subscriptions already meet target ({existing_sub_count} >= {num_subscriptions})."
-        )
+        print(f"Subscriptions already meet target ({existing_sub_count} >= {num_subscriptions}).")
         return
 
     print(
@@ -886,3 +885,169 @@ def seed_bulk_data(
         session.commit()
 
     print(f"\n--- Successfully seeded {subs_to_create} bulk subscriptions! ---")
+
+    if billing_history_months > 0:
+        print(
+            f"\n--- Simulating {billing_history_months} months of billing and payments history ---"
+        )
+        from app.services.dashboard_service import dashboard_service
+
+        # Query active and confirmed subscriptions to generate billing runs for
+        candidate_subs = list(
+            session.execute(
+                select(
+                    Subscription.id,
+                    Subscription.customer_id,
+                    Subscription.grand_total,
+                    Subscription.start_date,
+                    Subscription.expiry_date,
+                    Subscription.status,
+                ).where(
+                    Subscription.status.in_(
+                        [
+                            SubscriptionStatus.ACTIVE.value,
+                            SubscriptionStatus.CLOSED.value,
+                            SubscriptionStatus.CONFIRMED.value,
+                        ]
+                    )
+                )
+            ).all()
+        )
+
+        inv_batch = []
+        pay_batch = []
+        inv_seq = 0
+        methods = [
+            PaymentMethod.STRIPE.value,
+            PaymentMethod.UPI.value,
+            PaymentMethod.BANK_TRANSFER.value,
+            PaymentMethod.CARD.value,
+            PaymentMethod.CASH.value,
+            PaymentMethod.CHEQUE.value,
+        ]
+        method_weights = [0.25, 0.25, 0.25, 0.15, 0.05, 0.05]
+
+        for sub_id, cust_id, total, s_date, _e_date, _sub_status in candidate_subs:
+            # Generate 1 to billing_history_months periods
+            months_back = min(billing_history_months, max(1, (today - s_date).days // 30))
+            for m in range(months_back, 0, -1):
+                inv_id = uuid.uuid4()
+                inv_seq += 1
+                inv_year = (today - timedelta(days=m * 30)).year
+                inv_number = f"INV-{inv_year}-{inv_seq:06d}"
+                issue_d = today - timedelta(days=m * 30)
+                due_d = issue_d + timedelta(days=15)
+                p_start = issue_d
+                p_end = issue_d + timedelta(days=29)
+
+                # Invoice status outcome roll:
+                # 70% paid on time, 15% paid late, 5% partially paid, 8% overdue, 2% cancelled
+                roll = rng.random()
+                if roll < 0.70:
+                    inv_st = InvoiceStatus.PAID.value
+                    amt_paid = total
+                    amt_due = Decimal("0.00")
+                    paid_d = issue_d + timedelta(days=rng.randint(1, 14))
+                elif roll < 0.85:
+                    inv_st = InvoiceStatus.PAID.value
+                    amt_paid = total
+                    amt_due = Decimal("0.00")
+                    paid_d = due_d + timedelta(days=rng.randint(1, 20))
+                elif roll < 0.90:
+                    inv_st = InvoiceStatus.CONFIRMED.value
+                    amt_paid = (total * Decimal("0.5")).quantize(Decimal("0.01"))
+                    amt_due = total - amt_paid
+                    paid_d = issue_d + timedelta(days=rng.randint(1, 10))
+                elif roll < 0.98:
+                    inv_st = InvoiceStatus.CONFIRMED.value
+                    amt_paid = Decimal("0.00")
+                    amt_due = total
+                    paid_d = None
+                else:
+                    inv_st = InvoiceStatus.CANCELLED.value
+                    amt_paid = Decimal("0.00")
+                    amt_due = Decimal("0.00")
+                    paid_d = None
+
+                inv_batch.append(
+                    {
+                        "id": inv_id,
+                        "number": inv_number,
+                        "subscription_id": sub_id,
+                        "customer_id": cust_id,
+                        "status": inv_st,
+                        "issue_date": issue_d,
+                        "due_date": due_d,
+                        "period_start": p_start,
+                        "period_end": p_end,
+                        "subtotal": total,
+                        "discount_total": Decimal("0.00"),
+                        "tax_total": Decimal("0.00"),
+                        "grand_total": total,
+                        "amount_paid": amt_paid,
+                        "amount_due": amt_due,
+                        "currency": "INR",
+                        "paid_at": now - timedelta(days=(today - paid_d).days) if paid_d else None,
+                        "cancelled_at": now - timedelta(days=m * 25)
+                        if inv_st == "cancelled"
+                        else None,
+                        "cancellation_reason": "Customer cancellation"
+                        if inv_st == "cancelled"
+                        else None,
+                        "payment_link_url": None,
+                        "billing_run_id": None,
+                        "notes": f"Historical billing period {m}",
+                        "customer_name": None,
+                        "customer_email": None,
+                        "customer_tax_id": None,
+                        "customer_billing_address": None,
+                        "created_at": now - timedelta(days=m * 30),
+                        "updated_at": now,
+                    }
+                )
+
+                if amt_paid > Decimal("0.00") and paid_d:
+                    pay_method = rng.choices(methods, weights=method_weights, k=1)[0]
+                    pay_batch.append(
+                        {
+                            "id": uuid.uuid4(),
+                            "invoice_id": inv_id,
+                            "customer_id": cust_id,
+                            "method": pay_method,
+                            "amount": amt_paid,
+                            "payment_date": paid_d,
+                            "reference": f"REF-{rng.randint(100000, 999999)}",
+                            "note": f"Historical payment via {pay_method}",
+                            "status": PaymentStatus.SUCCEEDED.value,
+                            "recorded_by": None,
+                            "idempotency_key": None,
+                            "stripe_checkout_session_id": f"cs_hist_{rng.randint(100000, 999999)}"
+                            if pay_method == "stripe"
+                            else None,
+                            "stripe_payment_intent_id": None,
+                            "stripe_charge_id": None,
+                            "voided_at": None,
+                            "voided_by": None,
+                            "void_reason": None,
+                            "created_at": now - timedelta(days=(today - paid_d).days),
+                            "updated_at": now,
+                        }
+                    )
+
+                if len(inv_batch) >= 500:
+                    session.execute(Invoice.__table__.insert(), inv_batch)
+                    session.execute(Payment.__table__.insert(), pay_batch)
+                    session.commit()
+                    inv_batch = []
+                    pay_batch = []
+
+        if inv_batch:
+            session.execute(Invoice.__table__.insert(), inv_batch)
+            session.execute(Payment.__table__.insert(), pay_batch)
+            session.commit()
+
+        print(f"  ✓ Seeded {inv_seq} historical invoices and payments.")
+        print("  ✓ Backfilling daily metrics snapshot table...")
+        start_history = today - timedelta(days=billing_history_months * 30)
+        days_filled = dashboard_service.backfill_daily_metrics(session, start_history, today)
+        print(f"  ✓ Successfully backfilled {days_filled} days of daily metrics.")

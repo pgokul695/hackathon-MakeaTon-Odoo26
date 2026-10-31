@@ -1,0 +1,36 @@
+{% extends "email/base.html" %}
+
+{% block content %}
+<h1 style="margin: 0 0 16px 0; font-size: 20px; font-weight: 600; color: #0c2a4d; line-height: 28px;">Payment Link for Invoice {{ invoice_number }}</h1>
+
+<p style="margin: 0 0 16px 0;">Hello {{ customer_name | default('Valued Customer') }},</p>
+
+<p style="margin: 0 0 24px 0;">An online payment link has been generated for your outstanding invoice <strong>{{ invoice_number }}</strong>.</p>
+
+<div style="background-color: #f6f8fb; border: 1px solid #e1e7f0; border-radius: 6px; padding: 16px; margin: 0 0 24px 0;">
+  <table role="presentation" border="0" cellpadding="4" cellspacing="0" width="100%" style="font-size: 14px; color: #1e334d;">
+    <tr>
+      <td><strong>Invoice Number:</strong></td>
+      <td align="right">{{ invoice_number }}</td>
+    </tr>
+    <tr>
+      <td><strong>Due Date:</strong></td>
+      <td align="right">{{ due_date }}</td>
+    </tr>
+    <tr>
+      <td><strong>Amount Due:</strong></td>
+      <td align="right" style="font-size: 16px; font-weight: 600; color: #1d56b8;">{{ currency }} {{ amount_due }}</td>
+    </tr>
+  </table>
+</div>
+
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 28px 0;">
+  <tr>
+    <td align="left">
+      <a href="{{ payment_link_url }}" target="_blank" style="display: inline-block; padding: 12px 24px; font-size: 14px; font-weight: 600; color: #ffffff; background-color: #16a34a; text-decoration: none; border-radius: 6px;">Pay {{ currency }} {{ amount_due }} Online</a>
+    </td>
+  </tr>
+</table>
+
+<p style="margin: 0 0 8px 0; font-size: 13px; color: #5a6e85;">You can complete payment securely using cards, UPI, or net banking. If you have already made payment through bank transfer, please disregard this message.</p>
+{% endblock %}
