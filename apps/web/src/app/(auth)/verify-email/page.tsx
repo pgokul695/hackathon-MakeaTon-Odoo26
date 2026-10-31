@@ -20,10 +20,10 @@ export function VerifyEmailContent() {
   const token = searchParams.get("token");
 
   const [status, setStatus] = useState<"loading" | "success" | "error">(
-    token ? "loading" : "error"
+    token ? "loading" : "error",
   );
   const [errorMessage, setErrorMessage] = useState<string | null>(
-    token ? null : "Missing email verification token."
+    token ? null : "Missing email verification token.",
   );
 
   useEffect(() => {
@@ -60,9 +60,15 @@ export function VerifyEmailContent() {
     <Card className="border-border bg-card shadow-sm text-center">
       <CardHeader className="space-y-3 pb-4">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-          {status === "loading" && <Loader2 className="h-6 w-6 animate-spin text-primary" />}
-          {status === "success" && <CheckCircle2 className="h-6 w-6 text-success" />}
-          {status === "error" && <ShieldAlert className="h-6 w-6 text-destructive" />}
+          {status === "loading" && (
+            <Loader2 className="h-6 w-6 animate-spin text-primary" />
+          )}
+          {status === "success" && (
+            <CheckCircle2 className="h-6 w-6 text-success" />
+          )}
+          {status === "error" && (
+            <ShieldAlert className="h-6 w-6 text-destructive" />
+          )}
         </div>
         <CardTitle className="text-xl font-semibold tracking-tight text-text">
           {status === "loading" && "Verifying Email Address"}
@@ -70,11 +76,13 @@ export function VerifyEmailContent() {
           {status === "error" && "Verification Failed"}
         </CardTitle>
         <CardDescription className="text-xs text-text-muted leading-relaxed">
-          {status === "loading" && "Please wait while we verify your email address..."}
+          {status === "loading" &&
+            "Please wait while we verify your email address..."}
           {status === "success" &&
             "Thank you for confirming your email address. Your Brightloop account is fully activated."}
           {status === "error" &&
-            (errorMessage || "The verification link is invalid, expired, or has already been used.")}
+            (errorMessage ||
+              "The verification link is invalid, expired, or has already been used.")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 pt-0">

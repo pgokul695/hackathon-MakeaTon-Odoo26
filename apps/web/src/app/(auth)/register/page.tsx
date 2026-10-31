@@ -78,13 +78,17 @@ export default function RegisterPage() {
       // Registration logs user in as customer -> redirect to customer portal
       router.push("/portal");
     } catch (err: unknown) {
-      if (err instanceof ApiError && err.code === "VALIDATION_ERROR" && Array.isArray(err.details)) {
+      if (
+        err instanceof ApiError &&
+        err.code === "VALIDATION_ERROR" &&
+        Array.isArray(err.details)
+      ) {
         setServerErrors(err.details as string[]);
       } else {
         setErrorMessage(
           err instanceof Error
             ? err.message
-            : "Registration failed. Please check the form and try again."
+            : "Registration failed. Please check the form and try again.",
         );
       }
     } finally {
@@ -107,7 +111,8 @@ export default function RegisterPage() {
           Create Customer Account
         </CardTitle>
         <CardDescription className="text-xs text-text-muted">
-          Register to access your Brightloop subscriptions, invoices, and billing portal.
+          Register to access your Brightloop subscriptions, invoices, and
+          billing portal.
         </CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -126,7 +131,9 @@ export default function RegisterPage() {
               role="alert"
               className="rounded-md border border-destructive/20 bg-destructive/10 p-3 text-xs text-destructive space-y-1"
             >
-              <div className="font-medium">Password policy requirements unmet:</div>
+              <div className="font-medium">
+                Password policy requirements unmet:
+              </div>
               <ul className="list-disc list-inside space-y-0.5">
                 {serverErrors.map((rule, idx) => (
                   <li key={idx}>{rule}</li>
@@ -136,7 +143,10 @@ export default function RegisterPage() {
           )}
 
           <div className="space-y-1">
-            <Label htmlFor="full_name" className="text-xs font-medium text-text">
+            <Label
+              htmlFor="full_name"
+              className="text-xs font-medium text-text"
+            >
               Full Name *
             </Label>
             <Input
@@ -175,7 +185,10 @@ export default function RegisterPage() {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <Label htmlFor="company_name" className="text-xs font-medium text-text">
+              <Label
+                htmlFor="company_name"
+                className="text-xs font-medium text-text"
+              >
                 Company (Optional)
               </Label>
               <Input
@@ -256,7 +269,10 @@ export default function RegisterPage() {
         <CardFooter className="flex flex-col gap-2 border-t border-border pt-4 text-center">
           <p className="text-xs text-text-muted">
             Already have an account?{" "}
-            <Link href="/login" className="font-medium text-primary hover:underline">
+            <Link
+              href="/login"
+              className="font-medium text-primary hover:underline"
+            >
               Sign in
             </Link>
           </p>

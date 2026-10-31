@@ -98,7 +98,7 @@ function TeamManagementContent() {
         apiFetch<Invitation[]>("/api/v1/admin/staff/invitations"),
       ]);
       const teamOnly = usersData.items.filter(
-        (u) => u.role === "admin" || u.role === "staff"
+        (u) => u.role === "admin" || u.role === "staff",
       );
       return {
         users: teamOnly,
@@ -119,12 +119,14 @@ function TeamManagementContent() {
 
   // Deactivate/Activate Confirmation Dialog State
   const [targetUser, setTargetUser] = useState<TeamUser | null>(null);
-  const [confirmAction, setConfirmAction] = useState<"deactivate" | "activate" | null>(null);
+  const [confirmAction, setConfirmAction] = useState<
+    "deactivate" | "activate" | null
+  >(null);
   const [isActionPending, setIsActionPending] = useState(false);
 
   // Count active administrators to enforce protection
   const activeAdminCount = users.filter(
-    (u) => u.role === "admin" && u.is_active
+    (u) => u.role === "admin" && u.is_active,
   ).length;
 
   const handleSendInvite = async (e: React.FormEvent) => {
@@ -147,7 +149,7 @@ function TeamManagementContent() {
       void refetch();
     } catch (err: unknown) {
       setInviteError(
-        err instanceof Error ? err.message : "Failed to send invitation"
+        err instanceof Error ? err.message : "Failed to send invitation",
       );
     } finally {
       setIsInviting(false);
@@ -163,7 +165,7 @@ function TeamManagementContent() {
       void refetch();
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Failed to resend invitation"
+        err instanceof Error ? err.message : "Failed to resend invitation",
       );
     }
   };
@@ -177,7 +179,7 @@ function TeamManagementContent() {
       void refetch();
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Failed to revoke invitation"
+        err instanceof Error ? err.message : "Failed to revoke invitation",
       );
     }
   };
@@ -205,7 +207,7 @@ function TeamManagementContent() {
       toast.error(
         err instanceof Error
           ? err.message
-          : `Failed to ${confirmAction || "update"} user`
+          : `Failed to ${confirmAction || "update"} user`,
       );
     } finally {
       setIsActionPending(false);
@@ -213,7 +215,7 @@ function TeamManagementContent() {
   };
 
   const pendingInvitations = invitations.filter(
-    (i) => !i.accepted_at && !i.revoked_at
+    (i) => !i.accepted_at && !i.revoked_at,
   );
 
   return (
@@ -252,7 +254,8 @@ function TeamManagementContent() {
                   Team Members
                 </CardTitle>
                 <CardDescription className="text-xs text-text-muted">
-                  Users with access to the internal workspace. Public customer accounts are excluded.
+                  Users with access to the internal workspace. Public customer
+                  accounts are excluded.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-0">
@@ -269,11 +272,21 @@ function TeamManagementContent() {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="text-xs font-semibold">User</TableHead>
-                        <TableHead className="text-xs font-semibold">Role</TableHead>
-                        <TableHead className="text-xs font-semibold">Status</TableHead>
-                        <TableHead className="text-xs font-semibold">Last Login</TableHead>
-                        <TableHead className="text-right text-xs font-semibold">Actions</TableHead>
+                        <TableHead className="text-xs font-semibold">
+                          User
+                        </TableHead>
+                        <TableHead className="text-xs font-semibold">
+                          Role
+                        </TableHead>
+                        <TableHead className="text-xs font-semibold">
+                          Status
+                        </TableHead>
+                        <TableHead className="text-xs font-semibold">
+                          Last Login
+                        </TableHead>
+                        <TableHead className="text-right text-xs font-semibold">
+                          Actions
+                        </TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -288,8 +301,8 @@ function TeamManagementContent() {
                         const disabledReason = isSelf
                           ? "You cannot deactivate your own account"
                           : isLastAdmin
-                          ? "Cannot deactivate the last active administrator"
-                          : null;
+                            ? "Cannot deactivate the last active administrator"
+                            : null;
 
                         return (
                           <TableRow key={member.id} className="text-xs">
@@ -308,7 +321,11 @@ function TeamManagementContent() {
                             </TableCell>
                             <TableCell>
                               <Badge
-                                variant={member.role === "admin" ? "default" : "secondary"}
+                                variant={
+                                  member.role === "admin"
+                                    ? "default"
+                                    : "secondary"
+                                }
                                 className="text-[10px] uppercase font-bold"
                               >
                                 {member.role}
@@ -349,7 +366,10 @@ function TeamManagementContent() {
                                         </Button>
                                       </span>
                                     </TooltipTrigger>
-                                    <TooltipContent side="left" className="text-xs">
+                                    <TooltipContent
+                                      side="left"
+                                      className="text-xs"
+                                    >
                                       {disabledReason}
                                     </TooltipContent>
                                   </Tooltip>
@@ -400,7 +420,8 @@ function TeamManagementContent() {
                   Pending Staff Invitations
                 </CardTitle>
                 <CardDescription className="text-xs text-text-muted">
-                  Invitations remain active for 7 days. Once accepted, the staff member joins the workspace.
+                  Invitations remain active for 7 days. Once accepted, the staff
+                  member joins the workspace.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-0">
@@ -411,21 +432,31 @@ function TeamManagementContent() {
                   </div>
                 ) : pendingInvitations.length === 0 ? (
                   <div className="p-8 text-center text-xs text-text-muted">
-                    No pending invitations. Click &quot;Invite Staff Member&quot; to invite someone.
+                    No pending invitations. Click &quot;Invite Staff
+                    Member&quot; to invite someone.
                   </div>
                 ) : (
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="text-xs font-semibold">Invitee Email</TableHead>
-                        <TableHead className="text-xs font-semibold">Name</TableHead>
-                        <TableHead className="text-xs font-semibold">Expires</TableHead>
-                        <TableHead className="text-right text-xs font-semibold">Actions</TableHead>
+                        <TableHead className="text-xs font-semibold">
+                          Invitee Email
+                        </TableHead>
+                        <TableHead className="text-xs font-semibold">
+                          Name
+                        </TableHead>
+                        <TableHead className="text-xs font-semibold">
+                          Expires
+                        </TableHead>
+                        <TableHead className="text-right text-xs font-semibold">
+                          Actions
+                        </TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {pendingInvitations.map((invite) => {
-                        const isExpired = new Date(invite.expires_at) <= new Date();
+                        const isExpired =
+                          new Date(invite.expires_at) <= new Date();
                         return (
                           <TableRow key={invite.id} className="text-xs">
                             <TableCell className="font-medium text-text py-3">
@@ -442,7 +473,10 @@ function TeamManagementContent() {
                               ) : (
                                 <span className="inline-flex items-center gap-1 text-text-muted text-[11px]">
                                   <Clock className="h-3 w-3" />
-                                  {formatDistanceToNow(parseISO(invite.expires_at), { addSuffix: true })}
+                                  {formatDistanceToNow(
+                                    parseISO(invite.expires_at),
+                                    { addSuffix: true },
+                                  )}
                                 </span>
                               )}
                             </TableCell>
@@ -450,7 +484,9 @@ function TeamManagementContent() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                onClick={() => handleResendInvite(invite.id, invite.email)}
+                                onClick={() =>
+                                  handleResendInvite(invite.id, invite.email)
+                                }
                                 className="h-7 text-xs text-primary hover:bg-primary/10"
                               >
                                 <RefreshCw className="h-3.5 w-3.5 mr-1" />
@@ -486,7 +522,8 @@ function TeamManagementContent() {
                   Invite Staff Member
                 </DialogTitle>
                 <DialogDescription className="text-xs text-text-muted">
-                  Send an email invitation link to add an internal team member with staff permissions.
+                  Send an email invitation link to add an internal team member
+                  with staff permissions.
                 </DialogDescription>
               </DialogHeader>
 
@@ -572,19 +609,25 @@ function TeamManagementContent() {
               <div className="flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5 text-warning" />
                 <DialogTitle className="text-base font-semibold">
-                  Confirm Account {confirmAction === "deactivate" ? "Deactivation" : "Reactivation"}
+                  Confirm Account{" "}
+                  {confirmAction === "deactivate"
+                    ? "Deactivation"
+                    : "Reactivation"}
                 </DialogTitle>
               </div>
               <DialogDescription className="text-xs text-text-muted leading-relaxed pt-2">
                 {confirmAction === "deactivate" ? (
                   <>
-                    Are you sure you want to deactivate <strong>{targetUser?.email}</strong>?
-                    All active sessions will be terminated immediately, and they will be blocked from logging in.
+                    Are you sure you want to deactivate{" "}
+                    <strong>{targetUser?.email}</strong>? All active sessions
+                    will be terminated immediately, and they will be blocked
+                    from logging in.
                   </>
                 ) : (
                   <>
-                    Are you sure you want to reactivate <strong>{targetUser?.email}</strong>?
-                    They will regain access to their workspace account.
+                    Are you sure you want to reactivate{" "}
+                    <strong>{targetUser?.email}</strong>? They will regain
+                    access to their workspace account.
                   </>
                 )}
               </DialogDescription>
@@ -615,8 +658,10 @@ function TeamManagementContent() {
                     <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
                     Processing...
                   </>
+                ) : confirmAction === "deactivate" ? (
+                  "Deactivate User"
                 ) : (
-                  confirmAction === "deactivate" ? "Deactivate User" : "Reactivate User"
+                  "Reactivate User"
                 )}
               </Button>
             </DialogFooter>

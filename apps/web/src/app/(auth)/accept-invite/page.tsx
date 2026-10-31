@@ -99,7 +99,7 @@ function AcceptInviteContent() {
           setValidateError(
             err instanceof Error
               ? err.message
-              : "Invitation link is invalid, expired, or has already been used."
+              : "Invitation link is invalid, expired, or has already been used.",
           );
         }
       } finally {
@@ -172,7 +172,7 @@ function AcceptInviteContent() {
       setSubmitError(
         err instanceof Error
           ? err.message
-          : "Failed to accept invitation. Please try again."
+          : "Failed to accept invitation. Please try again.",
       );
     } finally {
       setIsSubmitting(false);
@@ -215,7 +215,10 @@ function AcceptInviteContent() {
           )}
 
           <div className="space-y-1">
-            <Label htmlFor="full_name" className="text-xs font-medium text-text">
+            <Label
+              htmlFor="full_name"
+              className="text-xs font-medium text-text"
+            >
               Full Name *
             </Label>
             <Input
@@ -267,7 +270,10 @@ function AcceptInviteContent() {
           </div>
 
           <div className="space-y-1">
-            <Label htmlFor="confirmPassword" className="text-xs font-medium text-text">
+            <Label
+              htmlFor="confirmPassword"
+              className="text-xs font-medium text-text"
+            >
               Confirm Password *
             </Label>
             <Input

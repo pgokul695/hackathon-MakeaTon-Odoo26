@@ -58,7 +58,7 @@ export default function ForgotPasswordPage() {
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : "Failed to process request. Please try again later."
+          : "Failed to process request. Please try again later.",
       );
     } finally {
       setIsSubmitting(false);
@@ -76,15 +76,21 @@ export default function ForgotPasswordPage() {
             Check Your Email
           </CardTitle>
           <CardDescription className="text-xs text-text-muted leading-relaxed">
-            If an account exists for <strong>{submittedEmail}</strong>, a password reset link is on its way.
+            If an account exists for <strong>{submittedEmail}</strong>, a
+            password reset link is on its way.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 pt-0">
           <div className="rounded-md border border-border bg-background p-3.5 text-xs text-text-muted leading-relaxed">
-            The link is valid for <strong>30 minutes</strong> and can only be used once. Be sure to check your spam or junk folder if it doesn&apos;t arrive shortly.
+            The link is valid for <strong>30 minutes</strong> and can only be
+            used once. Be sure to check your spam or junk folder if it
+            doesn&apos;t arrive shortly.
           </div>
           <Button asChild variant="outline" className="w-full h-9 text-xs">
-            <Link href="/login" className="flex items-center justify-center gap-2">
+            <Link
+              href="/login"
+              className="flex items-center justify-center gap-2"
+            >
               <ArrowLeft className="h-3.5 w-3.5" />
               Return to Sign In
             </Link>
@@ -109,7 +115,8 @@ export default function ForgotPasswordPage() {
           Reset Password
         </CardTitle>
         <CardDescription className="text-xs text-text-muted">
-          Enter your registered email address and we&apos;ll send you a secure link to reset your password.
+          Enter your registered email address and we&apos;ll send you a secure
+          link to reset your password.
         </CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)}>

@@ -71,7 +71,12 @@ export default function CustomerPortalLayout({
               <ThemeToggle />
 
               {role === "admin" && (
-                <Button asChild variant="outline" size="sm" className="h-8 text-xs">
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="h-8 text-xs"
+                >
                   <Link href="/dashboard">Back to Staff Workspace</Link>
                 </Button>
               )}
@@ -106,7 +111,8 @@ export default function CustomerPortalLayout({
         </main>
 
         <footer className="border-t border-border py-4 text-center text-xs text-text-muted">
-          Brightloop Software Customer Portal &bull; Secure Self-Service &copy; 2026
+          Brightloop Software Customer Portal &bull; Secure Self-Service &copy;
+          2026
         </footer>
       </div>
     </RequireRole>

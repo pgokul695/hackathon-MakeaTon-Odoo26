@@ -67,7 +67,7 @@ function LoginContent() {
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : "Invalid credentials. Please verify your email and password."
+          : "Invalid credentials. Please verify your email and password.",
       );
     } finally {
       setIsSubmitting(false);
@@ -125,7 +125,10 @@ function LoginContent() {
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <Label htmlFor="password" className="text-xs font-medium text-text">
+              <Label
+                htmlFor="password"
+                className="text-xs font-medium text-text"
+              >
                 Password
               </Label>
               <Link

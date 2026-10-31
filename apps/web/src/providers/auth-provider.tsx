@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { useRouter } from "next/navigation";
 import {
   apiFetch,
@@ -116,7 +122,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const perms = ROLE_PERMISSIONS[role];
       return perms ? perms.has(permission) : false;
     },
-    [role]
+    [role],
   );
 
   const refreshUser = useCallback(async () => {
@@ -175,7 +181,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(response.user);
       return response.user;
     },
-    []
+    [],
   );
 
   const register = useCallback(
@@ -198,7 +204,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(response.user);
       return response.user;
     },
-    []
+    [],
   );
 
   const logout = useCallback(async () => {

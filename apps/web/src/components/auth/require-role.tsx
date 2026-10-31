@@ -36,14 +36,16 @@ export function RequireRole({ roles, children }: RequireRoleProps) {
           Access Restricted (403)
         </h1>
         <p className="max-w-md text-sm text-text-muted mb-6">
-          Your current account role (<strong>{role || "guest"}</strong>) does not have
-          permission to access this section. If you believe this is in error,
-          please contact an administrator.
+          Your current account role (<strong>{role || "guest"}</strong>) does
+          not have permission to access this section. If you believe this is in
+          error, please contact an administrator.
         </p>
         <Button asChild variant="outline">
           <Link href={returnPath} className="flex items-center gap-2">
             <ArrowLeft className="h-4 w-4" />
-            <span>Return to {role === "customer" ? "Customer Portal" : "Dashboard"}</span>
+            <span>
+              Return to {role === "customer" ? "Customer Portal" : "Dashboard"}
+            </span>
           </Link>
         </Button>
       </div>

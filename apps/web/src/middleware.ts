@@ -40,7 +40,12 @@ export function middleware(request: NextRequest) {
   }
 
   // 3. Role-based routing: Customer should not access internal admin/staff shell
-  if (isAuthenticated && role === "customer" && !pathname.startsWith("/portal") && !isPublicPage) {
+  if (
+    isAuthenticated &&
+    role === "customer" &&
+    !pathname.startsWith("/portal") &&
+    !isPublicPage
+  ) {
     return NextResponse.redirect(new URL("/portal", request.url));
   }
 

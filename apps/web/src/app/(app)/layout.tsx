@@ -46,10 +46,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="flex h-screen w-full overflow-hidden bg-background">
       {/* Desktop Persistent / Collapsible Sidebar */}
       <div className="hidden md:flex shrink-0">
-        <Sidebar
-          collapsed={collapsed}
-          onToggleCollapse={handleToggleCollapse}
-        />
+        <React.Suspense fallback={<div className="w-16 h-full bg-surface" />}>
+          <Sidebar
+            collapsed={collapsed}
+            onToggleCollapse={handleToggleCollapse}
+          />
+        </React.Suspense>
       </div>
 
       {/* Mobile Drawer Sidebar (<768px, including 375px) */}
@@ -58,10 +60,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           side="left"
           className="p-0 w-64 border-r border-border bg-surface"
         >
-          <Sidebar
-            isMobileDrawer={true}
-            onCloseMobileDrawer={() => setMobileDrawerOpen(false)}
-          />
+          <React.Suspense fallback={<div className="w-64 h-full bg-surface" />}>
+            <Sidebar
+              isMobileDrawer={true}
+              onCloseMobileDrawer={() => setMobileDrawerOpen(false)}
+            />
+          </React.Suspense>
         </SheetContent>
       </Sheet>
 

@@ -4,7 +4,15 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Eye, EyeOff, KeyRound, Loader2, LogOut, ShieldCheck, User } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  KeyRound,
+  Loader2,
+  LogOut,
+  ShieldCheck,
+  User,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { apiFetch } from "@/lib/api-client";
@@ -95,7 +103,7 @@ export default function AccountPage() {
       toast.success("Profile updated successfully");
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Failed to update profile"
+        err instanceof Error ? err.message : "Failed to update profile",
       );
     } finally {
       setIsUpdatingProfile(false);
@@ -113,10 +121,12 @@ export default function AccountPage() {
         }),
       });
       resetPasswordForm();
-      toast.success("Password changed successfully. Other sessions have been signed out.");
+      toast.success(
+        "Password changed successfully. Other sessions have been signed out.",
+      );
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Failed to change password"
+        err instanceof Error ? err.message : "Failed to change password",
       );
     } finally {
       setIsChangingPassword(false);
@@ -130,7 +140,9 @@ export default function AccountPage() {
       await logoutAll();
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Failed to sign out of all devices"
+        err instanceof Error
+          ? err.message
+          : "Failed to sign out of all devices",
       );
       setIsLoggingOutAll(false);
     }
@@ -155,20 +167,27 @@ export default function AccountPage() {
                 </CardTitle>
               </div>
               {role && (
-                <Badge variant="outline" className="text-xs uppercase font-semibold">
+                <Badge
+                  variant="outline"
+                  className="text-xs uppercase font-semibold"
+                >
                   {role}
                 </Badge>
               )}
             </div>
             <CardDescription className="text-xs text-text-muted">
-              Update your display name. Email address is managed by workspace administrators.
+              Update your display name. Email address is managed by workspace
+              administrators.
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleSubmitProfile(onUpdateProfile)}>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="full_name" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="full_name"
+                    className="text-xs font-medium text-text"
+                  >
                     Full Name
                   </Label>
                   <Input
@@ -185,7 +204,10 @@ export default function AccountPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="email" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="email"
+                    className="text-xs font-medium text-text"
+                  >
                     Email Address
                   </Label>
                   <Input
@@ -200,7 +222,11 @@ export default function AccountPage() {
               </div>
             </CardContent>
             <CardFooter className="flex justify-end border-t border-border pt-4">
-              <Button type="submit" disabled={isUpdatingProfile} className="h-8 text-xs font-medium">
+              <Button
+                type="submit"
+                disabled={isUpdatingProfile}
+                className="h-8 text-xs font-medium"
+              >
                 {isUpdatingProfile ? (
                   <>
                     <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
@@ -230,7 +256,10 @@ export default function AccountPage() {
           <form onSubmit={handleSubmitPassword(onChangePassword)}>
             <CardContent className="space-y-4">
               <div className="space-y-1.5 max-w-md">
-                <Label htmlFor="current_password" className="text-xs font-medium text-text">
+                <Label
+                  htmlFor="current_password"
+                  className="text-xs font-medium text-text"
+                >
                   Current Password
                 </Label>
                 <div className="relative">
@@ -245,7 +274,9 @@ export default function AccountPage() {
                     type="button"
                     onClick={() => setShowCurrentPassword((prev) => !prev)}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-text focus:outline-hidden"
-                    aria-label={showCurrentPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showCurrentPassword ? "Hide password" : "Show password"
+                    }
                   >
                     {showCurrentPassword ? (
                       <EyeOff className="h-4 w-4" />
@@ -263,7 +294,10 @@ export default function AccountPage() {
 
               <div className="grid gap-4 sm:grid-cols-2 max-w-2xl">
                 <div className="space-y-1.5">
-                  <Label htmlFor="new_password" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="new_password"
+                    className="text-xs font-medium text-text"
+                  >
                     New Password
                   </Label>
                   <div className="relative">
@@ -278,7 +312,9 @@ export default function AccountPage() {
                       type="button"
                       onClick={() => setShowNewPassword((prev) => !prev)}
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-text focus:outline-hidden"
-                      aria-label={showNewPassword ? "Hide password" : "Show password"}
+                      aria-label={
+                        showNewPassword ? "Hide password" : "Show password"
+                      }
                     >
                       {showNewPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -295,7 +331,10 @@ export default function AccountPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="confirm_password" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="confirm_password"
+                    className="text-xs font-medium text-text"
+                  >
                     Confirm New Password
                   </Label>
                   <Input
@@ -319,7 +358,11 @@ export default function AccountPage() {
               </div>
             </CardContent>
             <CardFooter className="flex justify-end border-t border-border pt-4">
-              <Button type="submit" disabled={isChangingPassword} className="h-8 text-xs font-medium">
+              <Button
+                type="submit"
+                disabled={isChangingPassword}
+                className="h-8 text-xs font-medium"
+              >
                 {isChangingPassword ? (
                   <>
                     <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
@@ -343,12 +386,15 @@ export default function AccountPage() {
               </CardTitle>
             </div>
             <CardDescription className="text-xs text-text-muted">
-              Revoke all active refresh sessions across all computers, tablets, and phones.
+              Revoke all active refresh sessions across all computers, tablets,
+              and phones.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-xs text-text-muted leading-relaxed max-w-xl">
-              If you suspect unauthorized access or have signed in from a shared computer, you can terminate all other active login sessions immediately.
+              If you suspect unauthorized access or have signed in from a shared
+              computer, you can terminate all other active login sessions
+              immediately.
             </p>
           </CardContent>
           <CardFooter className="flex justify-start border-t border-border pt-4">

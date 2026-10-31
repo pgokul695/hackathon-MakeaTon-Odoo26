@@ -100,7 +100,7 @@ export default function PortalAccountPage() {
       toast.success("Profile and billing contact updated");
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Failed to update profile"
+        err instanceof Error ? err.message : "Failed to update profile",
       );
     } finally {
       setIsUpdatingProfile(false);
@@ -121,7 +121,7 @@ export default function PortalAccountPage() {
       toast.success("Password changed successfully");
     } catch (err: unknown) {
       toast.error(
-        err instanceof Error ? err.message : "Failed to change password"
+        err instanceof Error ? err.message : "Failed to change password",
       );
     } finally {
       setIsChangingPassword(false);
@@ -147,14 +147,18 @@ export default function PortalAccountPage() {
               </CardTitle>
             </div>
             <CardDescription className="text-xs text-text-muted">
-              These details appear on your subscription invoices and tax receipts.
+              These details appear on your subscription invoices and tax
+              receipts.
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleProfileSubmit(onUpdateProfile)}>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="full_name" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="full_name"
+                    className="text-xs font-medium text-text"
+                  >
                     Primary Contact Name *
                   </Label>
                   <Input
@@ -171,7 +175,10 @@ export default function PortalAccountPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="email" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="email"
+                    className="text-xs font-medium text-text"
+                  >
                     Registered Email Address
                   </Label>
                   <Input
@@ -187,7 +194,10 @@ export default function PortalAccountPage() {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor="company_name" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="company_name"
+                    className="text-xs font-medium text-text"
+                  >
                     Company Name
                   </Label>
                   <Input
@@ -200,7 +210,10 @@ export default function PortalAccountPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="phone" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="phone"
+                    className="text-xs font-medium text-text"
+                  >
                     Billing Phone
                   </Label>
                   <Input
@@ -214,7 +227,10 @@ export default function PortalAccountPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="tax_id" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="tax_id"
+                    className="text-xs font-medium text-text"
+                  >
                     Tax ID / GSTIN
                   </Label>
                   <Input
@@ -228,7 +244,11 @@ export default function PortalAccountPage() {
               </div>
             </CardContent>
             <CardFooter className="flex justify-end border-t border-border pt-4">
-              <Button type="submit" disabled={isUpdatingProfile} className="h-8 text-xs font-medium">
+              <Button
+                type="submit"
+                disabled={isUpdatingProfile}
+                className="h-8 text-xs font-medium"
+              >
                 {isUpdatingProfile ? (
                   <>
                     <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
@@ -252,13 +272,17 @@ export default function PortalAccountPage() {
               </CardTitle>
             </div>
             <CardDescription className="text-xs text-text-muted">
-              Keep your customer account secure by choosing a password satisfying the security policy.
+              Keep your customer account secure by choosing a password
+              satisfying the security policy.
             </CardDescription>
           </CardHeader>
           <form onSubmit={handlePasswordSubmit(onChangePassword)}>
             <CardContent className="space-y-4">
               <div className="space-y-1.5 max-w-md">
-                <Label htmlFor="current_password" className="text-xs font-medium text-text">
+                <Label
+                  htmlFor="current_password"
+                  className="text-xs font-medium text-text"
+                >
                   Current Password
                 </Label>
                 <div className="relative">
@@ -273,7 +297,9 @@ export default function PortalAccountPage() {
                     type="button"
                     onClick={() => setShowCurrentPassword((prev) => !prev)}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-text focus:outline-hidden"
-                    aria-label={showCurrentPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showCurrentPassword ? "Hide password" : "Show password"
+                    }
                   >
                     {showCurrentPassword ? (
                       <EyeOff className="h-4 w-4" />
@@ -291,7 +317,10 @@ export default function PortalAccountPage() {
 
               <div className="grid gap-4 sm:grid-cols-2 max-w-2xl">
                 <div className="space-y-1.5">
-                  <Label htmlFor="new_password" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="new_password"
+                    className="text-xs font-medium text-text"
+                  >
                     New Password
                   </Label>
                   <div className="relative">
@@ -306,7 +335,9 @@ export default function PortalAccountPage() {
                       type="button"
                       onClick={() => setShowNewPassword((prev) => !prev)}
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-text focus:outline-hidden"
-                      aria-label={showNewPassword ? "Hide password" : "Show password"}
+                      aria-label={
+                        showNewPassword ? "Hide password" : "Show password"
+                      }
                     >
                       {showNewPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -323,7 +354,10 @@ export default function PortalAccountPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="confirm_password" className="text-xs font-medium text-text">
+                  <Label
+                    htmlFor="confirm_password"
+                    className="text-xs font-medium text-text"
+                  >
                     Confirm New Password
                   </Label>
                   <Input
@@ -346,7 +380,11 @@ export default function PortalAccountPage() {
               </div>
             </CardContent>
             <CardFooter className="flex justify-end border-t border-border pt-4">
-              <Button type="submit" disabled={isChangingPassword} className="h-8 text-xs font-medium">
+              <Button
+                type="submit"
+                disabled={isChangingPassword}
+                className="h-8 text-xs font-medium"
+              >
                 {isChangingPassword ? (
                   <>
                     <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />

@@ -20,7 +20,7 @@ export function PasswordRulesChecklist({
     <div
       className={cn(
         "rounded-md border border-border bg-card p-3 text-xs shadow-xs space-y-1.5",
-        className
+        className,
       )}
     >
       <div className="font-medium text-text-muted mb-1">
@@ -32,7 +32,7 @@ export function PasswordRulesChecklist({
             key={rule.id}
             className={cn(
               "flex items-center gap-2 transition-colors duration-150",
-              rule.satisfied ? "text-success font-medium" : "text-text-muted"
+              rule.satisfied ? "text-success font-medium" : "text-text-muted",
             )}
           >
             {rule.satisfied ? (

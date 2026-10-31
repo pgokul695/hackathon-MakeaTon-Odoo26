@@ -38,22 +38,62 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, permission: null },
-  { label: "Customers", href: "/customers", icon: Users, permission: "subscription:read" },
-  { label: "Subscriptions", href: "/subscriptions", icon: Repeat, permission: "subscription:read" },
+  {
+    label: "Dashboard",
+    href: "/dashboard",
+    icon: LayoutDashboard,
+    permission: null,
+  },
+  {
+    label: "Customers",
+    href: "/customers",
+    icon: Users,
+    permission: "subscription:read",
+  },
+  {
+    label: "Subscriptions",
+    href: "/subscriptions",
+    icon: Repeat,
+    permission: "subscription:read",
+  },
   {
     label: "Quotation templates",
     href: "/quotation-templates",
     icon: FileText,
     permission: "template:read",
   },
-  { label: "Invoices", href: "/invoices", icon: Receipt, permission: "invoice:read" },
-  { label: "Payments", href: "/payments", icon: CreditCard, permission: "payment:read" },
-  { label: "Products", href: "/products", icon: Package, permission: "product:read" },
+  {
+    label: "Invoices",
+    href: "/invoices",
+    icon: Receipt,
+    permission: "invoice:read",
+  },
+  {
+    label: "Payments",
+    href: "/payments",
+    icon: CreditCard,
+    permission: "payment:read",
+  },
+  {
+    label: "Products",
+    href: "/products",
+    icon: Package,
+    permission: "product:read",
+  },
   { label: "Plans", href: "/plans", icon: Layers, permission: "plan:read" },
   { label: "Taxes", href: "/taxes", icon: Percent, permission: "tax:read" },
-  { label: "Discounts", href: "/discounts", icon: Tag, permission: "discount:read" },
-  { label: "Team", href: "/settings/team", icon: Users, permission: "user:manage" },
+  {
+    label: "Discounts",
+    href: "/discounts",
+    icon: Tag,
+    permission: "discount:read",
+  },
+  {
+    label: "Team",
+    href: "/settings/team",
+    icon: Users,
+    permission: "user:manage",
+  },
   { label: "Settings", href: "/settings", icon: Settings, permission: null },
 ];
 
@@ -87,7 +127,7 @@ export function Sidebar({
         className={cn(
           "flex flex-col border-r border-border bg-surface transition-all duration-200 select-none",
           isMobileDrawer ? "w-full h-full" : collapsed ? "w-16" : "w-60",
-          className
+          className,
         )}
       >
         {/* Brand Header */}
@@ -145,13 +185,13 @@ export function Sidebar({
                     : "text-text-muted hover:bg-surface-raised hover:text-text",
                   collapsed &&
                     !isMobileDrawer &&
-                    "justify-center px-0 h-9 w-9 mx-auto"
+                    "justify-center px-0 h-9 w-9 mx-auto",
                 )}
               >
                 <Icon
                   className={cn(
                     "h-4 w-4 shrink-0",
-                    isActive ? "text-primary" : "text-text-muted"
+                    isActive ? "text-primary" : "text-text-muted",
                   )}
                 />
                 {(!collapsed || isMobileDrawer) && (
@@ -190,7 +230,7 @@ export function Sidebar({
                     : "text-text-muted hover:bg-surface-raised hover:text-text",
                   collapsed &&
                     !isMobileDrawer &&
-                    "justify-center px-0 h-9 w-9 mx-auto"
+                    "justify-center px-0 h-9 w-9 mx-auto",
                 )}
               >
                 <Sparkles className="h-4 w-4 shrink-0 text-primary" />

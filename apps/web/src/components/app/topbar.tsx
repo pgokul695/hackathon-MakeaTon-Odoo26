@@ -53,7 +53,9 @@ export function Topbar({ onOpenMobileMenu }: TopbarProps) {
         >
           <Menu className="h-5 w-5" />
         </Button>
-        <Breadcrumbs />
+        <React.Suspense fallback={<div className="h-4 w-24" />}>
+          <Breadcrumbs />
+        </React.Suspense>
       </div>
 
       {/* Right section: API Status + Theme Toggle + User Menu */}
@@ -82,7 +84,10 @@ export function Topbar({ onOpenMobileMenu }: TopbarProps) {
                     {displayName}
                   </p>
                   {role && (
-                    <Badge variant="secondary" className="text-[10px] uppercase font-bold px-1.5 py-0">
+                    <Badge
+                      variant="secondary"
+                      className="text-[10px] uppercase font-bold px-1.5 py-0"
+                    >
                       {role}
                     </Badge>
                   )}

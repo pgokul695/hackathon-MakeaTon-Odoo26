@@ -6,7 +6,14 @@ import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, Eye, EyeOff, KeyRound, Loader2, ShieldAlert } from "lucide-react";
+import {
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Loader2,
+  ShieldAlert,
+} from "lucide-react";
 
 import { apiFetch } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
@@ -71,7 +78,8 @@ function ResetPasswordContent() {
             Invalid Reset Link
           </CardTitle>
           <CardDescription className="text-xs text-text-muted leading-relaxed">
-            The password reset link is missing a valid token. It may have expired or been improperly formatted.
+            The password reset link is missing a valid token. It may have
+            expired or been improperly formatted.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 pt-0">
@@ -94,7 +102,8 @@ function ResetPasswordContent() {
             Password Updated
           </CardTitle>
           <CardDescription className="text-xs text-text-muted leading-relaxed">
-            Your password has been reset successfully. All other active sessions have been signed out.
+            Your password has been reset successfully. All other active sessions
+            have been signed out.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 pt-0">
@@ -123,7 +132,7 @@ function ResetPasswordContent() {
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : "Password reset failed. The link may have expired."
+          : "Password reset failed. The link may have expired.",
       );
     } finally {
       setIsSubmitting(false);
@@ -193,7 +202,10 @@ function ResetPasswordContent() {
           </div>
 
           <div className="space-y-1">
-            <Label htmlFor="confirmPassword" className="text-xs font-medium text-text">
+            <Label
+              htmlFor="confirmPassword"
+              className="text-xs font-medium text-text"
+            >
               Confirm New Password *
             </Label>
             <Input
