@@ -1,12 +1,28 @@
 import Link from "next/link";
-import { ArrowRight, CreditCard, DollarSign, Layers, Repeat, Users } from "lucide-react";
+import {
+  ArrowRight,
+  CreditCard,
+  DollarSign,
+  Layers,
+  Repeat,
+  Users,
+} from "lucide-react";
 import { PageHeader } from "@/components/app/page-header";
 import { StatCard } from "@/components/app/stat-card";
 import { Money } from "@/components/app/money";
 import { ChartCard } from "@/components/charts/chart-card";
-import { SampleAreaChart, SampleBarChart } from "@/components/charts/sample-charts";
+import {
+  SampleAreaChart,
+  SampleBarChart,
+} from "@/components/charts/sample-charts";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default function DashboardPage() {
@@ -76,9 +92,12 @@ export default function DashboardPage() {
       {/* Workspace Architecture Overview Card */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm">Brightloop Monorepo & System Architecture</CardTitle>
+          <CardTitle className="text-sm">
+            Brightloop Monorepo & System Architecture
+          </CardTitle>
           <CardDescription className="text-xs">
-            Phase 0 scaffolds the unified application shell, styling tokens, and backend services.
+            Phase 0 scaffolds the unified application shell, styling tokens, and
+            backend services.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -89,7 +108,8 @@ export default function DashboardPage() {
                 <span>Backend Architecture</span>
               </div>
               <p className="text-[11px] text-text-muted leading-relaxed">
-                Python 3.12, FastAPI, sync SQLAlchemy 2.0 with psycopg3, Alembic migrations, and background worker loop.
+                Python 3.12, FastAPI, sync SQLAlchemy 2.0 with psycopg3, Alembic
+                migrations, and background worker loop.
               </p>
             </div>
 
@@ -99,7 +119,8 @@ export default function DashboardPage() {
                 <span>Frontend Design System</span>
               </div>
               <p className="text-[11px] text-text-muted leading-relaxed">
-                Tokens-driven Next.js App Router, shadcn/ui components, next-themes dark/light mode, and live Recharts theming.
+                Tokens-driven Next.js App Router, shadcn/ui components,
+                next-themes dark/light mode, and live Recharts theming.
               </p>
             </div>
 
@@ -109,7 +130,8 @@ export default function DashboardPage() {
                 <span>Financial Conventions</span>
               </div>
               <p className="text-[11px] text-text-muted leading-relaxed">
-                Numeric(12,2) immutable snapshots, UTC timestamps, keyset pagination, and typed Pydantic contracts.
+                Numeric(12,2) immutable snapshots, UTC timestamps, keyset
+                pagination, and typed Pydantic contracts.
               </p>
             </div>
           </div>

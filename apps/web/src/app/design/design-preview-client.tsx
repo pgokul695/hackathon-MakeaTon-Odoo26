@@ -20,12 +20,20 @@ import {
 } from "lucide-react";
 
 import { StatCard } from "@/components/app/stat-card";
-import { StatusBadge, SubscriptionState, InvoiceState } from "@/components/app/status-badge";
+import {
+  StatusBadge,
+  SubscriptionState,
+  InvoiceState,
+} from "@/components/app/status-badge";
 import { Money } from "@/components/app/money";
 import { EmptyState } from "@/components/app/empty-state";
 import { DataTableShell } from "@/components/app/data-table-shell";
 import { ChartCard } from "@/components/charts/chart-card";
-import { SampleAreaChart, SampleBarChart, SampleDonutChart } from "@/components/charts/sample-charts";
+import {
+  SampleAreaChart,
+  SampleBarChart,
+  SampleDonutChart,
+} from "@/components/charts/sample-charts";
 import { ThemeToggle } from "@/components/app/theme-toggle";
 
 import { Button } from "@/components/ui/button";
@@ -51,7 +59,13 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -142,7 +156,7 @@ const sampleTableData = [
 export function DesignPreviewClient() {
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(
-    () => new Date(2026, 9, 31)
+    () => new Date(2026, 9, 31),
   );
 
   const form = useForm<FormValues>({
@@ -168,7 +182,12 @@ export function DesignPreviewClient() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-6">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Button asChild variant="ghost" size="sm" className="h-7 px-2 text-text-muted hover:text-text">
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-text-muted hover:text-text"
+            >
               <Link href="/dashboard">
                 <ArrowLeft className="mr-1 h-3.5 w-3.5" />
                 <span>Dashboard</span>
@@ -182,13 +201,16 @@ export function DesignPreviewClient() {
             Brightloop Design System &amp; Tokens
           </h1>
           <p className="text-xs text-text-muted sm:text-sm">
-            Interactive preview of design tokens, form controls, charts, and financial data density.
+            Interactive preview of design tokens, form controls, charts, and
+            financial data density.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 p-1 rounded-md bg-surface-raised border border-border">
-            <span className="text-xs font-medium text-text px-2">Theme Mode:</span>
+            <span className="text-xs font-medium text-text px-2">
+              Theme Mode:
+            </span>
             <ThemeToggle />
           </div>
         </div>
@@ -198,8 +220,12 @@ export function DesignPreviewClient() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-base font-semibold text-text">Financial Stat Cards</h2>
-            <p className="text-xs text-text-muted">Compact metrics with tabular numerals and delta indicators</p>
+            <h2 className="text-base font-semibold text-text">
+              Financial Stat Cards
+            </h2>
+            <p className="text-xs text-text-muted">
+              Compact metrics with tabular numerals and delta indicators
+            </p>
           </div>
         </div>
 
@@ -225,7 +251,11 @@ export function DesignPreviewClient() {
           <StatCard
             label="Churn Rate (MRR)"
             value="1.24%"
-            delta={{ value: "0.0%", trend: "neutral", period: "flat vs target" }}
+            delta={{
+              value: "0.0%",
+              trend: "neutral",
+              period: "flat vs target",
+            }}
             icon={<Layers className="h-4 w-4" />}
           />
         </div>
@@ -234,9 +264,13 @@ export function DesignPreviewClient() {
       {/* SECTION 2: Recharts Live Theming */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-text">Live Theme-Aware Recharts</h2>
+          <h2 className="text-base font-semibold text-text">
+            Live Theme-Aware Recharts
+          </h2>
           <p className="text-xs text-text-muted">
-            Bound to <code className="font-mono text-primary">--chart-1</code> through <code className="font-mono text-primary">--chart-6</code> tokens. Toggle theme to verify live adaptation.
+            Bound to <code className="font-mono text-primary">--chart-1</code>{" "}
+            through <code className="font-mono text-primary">--chart-6</code>{" "}
+            tokens. Toggle theme to verify live adaptation.
           </p>
         </div>
 
@@ -267,8 +301,13 @@ export function DesignPreviewClient() {
       {/* SECTION 3: Status Badges */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-text">Typed Status Badges</h2>
-          <p className="text-xs text-text-muted">Strictly typed variants for subscription lifecycles and invoice workflows</p>
+          <h2 className="text-base font-semibold text-text">
+            Typed Status Badges
+          </h2>
+          <p className="text-xs text-text-muted">
+            Strictly typed variants for subscription lifecycles and invoice
+            workflows
+          </p>
         </div>
 
         <Card>
@@ -325,8 +364,13 @@ export function DesignPreviewClient() {
       {/* SECTION 4: Data Table Shell */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-text">Data Table Shell</h2>
-          <p className="text-xs text-text-muted">High-density data presentation with search, status filters, and pagination</p>
+          <h2 className="text-base font-semibold text-text">
+            Data Table Shell
+          </h2>
+          <p className="text-xs text-text-muted">
+            High-density data presentation with search, status filters, and
+            pagination
+          </p>
         </div>
 
         <DataTableShell
@@ -396,8 +440,12 @@ export function DesignPreviewClient() {
                   <TableCell className="font-mono text-xs font-semibold text-primary">
                     {row.id}
                   </TableCell>
-                  <TableCell className="font-medium text-text">{row.customer}</TableCell>
-                  <TableCell className="text-xs text-text-muted">{row.plan}</TableCell>
+                  <TableCell className="font-medium text-text">
+                    {row.customer}
+                  </TableCell>
+                  <TableCell className="text-xs text-text-muted">
+                    {row.plan}
+                  </TableCell>
                   <TableCell>
                     <StatusBadge type="subscription" status={row.subStatus} />
                   </TableCell>
@@ -417,9 +465,12 @@ export function DesignPreviewClient() {
       {/* SECTION 5: Form Controls & Validation */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-text">Form Controls &amp; Validation</h2>
+          <h2 className="text-base font-semibold text-text">
+            Form Controls &amp; Validation
+          </h2>
           <p className="text-xs text-text-muted">
-            Typed Zod schema validation, accessible focus rings, and restrained input surfaces
+            Typed Zod schema validation, accessible focus rings, and restrained
+            input surfaces
           </p>
         </div>
 
@@ -434,7 +485,10 @@ export function DesignPreviewClient() {
             </CardHeader>
             <CardContent>
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <form
+                  onSubmit={form.handleSubmit(onSubmit)}
+                  className="space-y-4"
+                >
                   <FormField
                     control={form.control}
                     name="planName"
@@ -442,9 +496,14 @@ export function DesignPreviewClient() {
                       <FormItem>
                         <FormLabel>Plan Title</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g. Enterprise Tier" {...field} />
+                          <Input
+                            placeholder="e.g. Enterprise Tier"
+                            {...field}
+                          />
                         </FormControl>
-                        <FormDescription>Official customer-facing tier name</FormDescription>
+                        <FormDescription>
+                          Official customer-facing tier name
+                        </FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -481,8 +540,12 @@ export function DesignPreviewClient() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="monthly">Monthly Recurring</SelectItem>
-                              <SelectItem value="yearly">Yearly (15% discount)</SelectItem>
+                              <SelectItem value="monthly">
+                                Monthly Recurring
+                              </SelectItem>
+                              <SelectItem value="yearly">
+                                Yearly (15% discount)
+                              </SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
@@ -497,7 +560,9 @@ export function DesignPreviewClient() {
                     render={({ field }) => (
                       <FormItem className="flex flex-row items-center justify-between rounded-md border border-border p-3">
                         <div className="space-y-0.5">
-                          <FormLabel className="cursor-pointer">Automatic Renewal</FormLabel>
+                          <FormLabel className="cursor-pointer">
+                            Automatic Renewal
+                          </FormLabel>
                           <FormDescription>
                             Charge saved payment method on renewal date
                           </FormDescription>
@@ -519,7 +584,10 @@ export function DesignPreviewClient() {
                       <FormItem>
                         <FormLabel>Internal Billing Notes</FormLabel>
                         <FormControl>
-                          <Textarea placeholder="Add notes for accounting..." {...field} />
+                          <Textarea
+                            placeholder="Add notes for accounting..."
+                            {...field}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -534,7 +602,14 @@ export function DesignPreviewClient() {
                       type="button"
                       variant="outline"
                       size="sm"
-                      onClick={() => form.reset({ planName: "", monthlyPrice: 0, billingCycle: "monthly", autoRenew: false })}
+                      onClick={() =>
+                        form.reset({
+                          planName: "",
+                          monthlyPrice: 0,
+                          billingCycle: "monthly",
+                          autoRenew: false,
+                        })
+                      }
                     >
                       Clear to Trigger Errors
                     </Button>
@@ -547,7 +622,9 @@ export function DesignPreviewClient() {
           {/* Controls Showcase Card */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-sm">Interactive Elements Showcase</CardTitle>
+              <CardTitle className="text-sm">
+                Interactive Elements Showcase
+              </CardTitle>
               <CardDescription className="text-xs">
                 Buttons, Dialogs, Toast notifications, Tabs, and Date Pickers
               </CardDescription>
@@ -557,13 +634,27 @@ export function DesignPreviewClient() {
               <div className="space-y-2">
                 <Label>Button Variants</Label>
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="default" size="sm">Primary</Button>
-                  <Button variant="secondary" size="sm">Secondary</Button>
-                  <Button variant="outline" size="sm">Outline</Button>
-                  <Button variant="ghost" size="sm">Ghost</Button>
-                  <Button variant="danger" size="sm">Danger</Button>
-                  <Button variant="link" size="sm">Link</Button>
-                  <Button variant="default" size="sm" disabled>Disabled</Button>
+                  <Button variant="default" size="sm">
+                    Primary
+                  </Button>
+                  <Button variant="secondary" size="sm">
+                    Secondary
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    Outline
+                  </Button>
+                  <Button variant="ghost" size="sm">
+                    Ghost
+                  </Button>
+                  <Button variant="danger" size="sm">
+                    Danger
+                  </Button>
+                  <Button variant="link" size="sm">
+                    Link
+                  </Button>
+                  <Button variant="default" size="sm" disabled>
+                    Disabled
+                  </Button>
                 </div>
               </div>
 
@@ -574,21 +665,35 @@ export function DesignPreviewClient() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => toast.success("Payment Received", { description: "₹45,200 deposited via Stripe test checkout." })}
+                    onClick={() =>
+                      toast.success("Payment Received", {
+                        description:
+                          "₹45,200 deposited via Stripe test checkout.",
+                      })
+                    }
                   >
                     Trigger Success Toast
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => toast.error("Billing Run Failed", { description: "Card was declined with insufficient funds." })}
+                    onClick={() =>
+                      toast.error("Billing Run Failed", {
+                        description:
+                          "Card was declined with insufficient funds.",
+                      })
+                    }
                   >
                     Trigger Error Toast
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => toast.info("Renewal Scheduled", { description: "Invoice will generate in 3 days." })}
+                    onClick={() =>
+                      toast.info("Renewal Scheduled", {
+                        description: "Invoice will generate in 3 days.",
+                      })
+                    }
                   >
                     Trigger Info Toast
                   </Button>
@@ -599,10 +704,7 @@ export function DesignPreviewClient() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label>Date Picker</Label>
-                  <DatePicker
-                    date={selectedDate}
-                    onSelect={setSelectedDate}
-                  />
+                  <DatePicker date={selectedDate} onSelect={setSelectedDate} />
                 </div>
 
                 <div className="space-y-2">
@@ -617,14 +719,21 @@ export function DesignPreviewClient() {
                       <DialogHeader>
                         <DialogTitle>Confirm Contract Cancellation</DialogTitle>
                         <DialogDescription>
-                          This will immediately stop automated invoicing for Acme Cybernetics Ltd.
+                          This will immediately stop automated invoicing for
+                          Acme Cybernetics Ltd.
                         </DialogDescription>
                       </DialogHeader>
                       <div className="py-2 text-xs text-text-muted">
-                        Are you sure you want to transition this contract from <StatusBadge type="subscription" status="active" /> to <StatusBadge type="subscription" status="closed" />?
+                        Are you sure you want to transition this contract from{" "}
+                        <StatusBadge type="subscription" status="active" /> to{" "}
+                        <StatusBadge type="subscription" status="closed" />?
                       </div>
                       <DialogFooter>
-                        <Button variant="outline" size="sm" onClick={() => setDialogOpen(false)}>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setDialogOpen(false)}
+                        >
                           Cancel
                         </Button>
                         <Button
@@ -652,13 +761,22 @@ export function DesignPreviewClient() {
                     <TabsTrigger value="discounts">Discounts</TabsTrigger>
                     <TabsTrigger value="taxes">Tax Rules</TabsTrigger>
                   </TabsList>
-                  <TabsContent value="invoices" className="p-3 border border-border rounded-md text-xs text-text-muted">
+                  <TabsContent
+                    value="invoices"
+                    className="p-3 border border-border rounded-md text-xs text-text-muted"
+                  >
                     Invoices overview tab panel content.
                   </TabsContent>
-                  <TabsContent value="discounts" className="p-3 border border-border rounded-md text-xs text-text-muted">
+                  <TabsContent
+                    value="discounts"
+                    className="p-3 border border-border rounded-md text-xs text-text-muted"
+                  >
                     Coupon and promotional discounts tab panel content.
                   </TabsContent>
-                  <TabsContent value="taxes" className="p-3 border border-border rounded-md text-xs text-text-muted">
+                  <TabsContent
+                    value="taxes"
+                    className="p-3 border border-border rounded-md text-xs text-text-muted"
+                  >
                     Tax calculations &amp; compliance tab panel content.
                   </TabsContent>
                 </Tabs>
@@ -671,15 +789,21 @@ export function DesignPreviewClient() {
       {/* SECTION 6: Skeletons & Empty State */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-text">Skeletons &amp; Empty State</h2>
-          <p className="text-xs text-text-muted">Loading placeholders and null states</p>
+          <h2 className="text-base font-semibold text-text">
+            Skeletons &amp; Empty State
+          </h2>
+          <p className="text-xs text-text-muted">
+            Loading placeholders and null states
+          </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle className="text-sm">Loading Skeletons</CardTitle>
-              <CardDescription className="text-xs">Skeleton placeholders for async data fetching</CardDescription>
+              <CardDescription className="text-xs">
+                Skeleton placeholders for async data fetching
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <Skeleton className="h-6 w-3/4" />

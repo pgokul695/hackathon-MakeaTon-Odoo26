@@ -23,7 +23,8 @@ export default function AppError({
       </div>
       <h2 className="text-lg font-semibold text-text">Workspace Error</h2>
       <p className="mt-1 max-w-md text-xs text-text-muted leading-relaxed">
-        {error.message || "An unexpected error occurred while loading this workspace view."}
+        {error.message ||
+          "An unexpected error occurred while loading this workspace view."}
       </p>
       <div className="mt-6 flex gap-3">
         <Button onClick={() => reset()} variant="default" size="sm">

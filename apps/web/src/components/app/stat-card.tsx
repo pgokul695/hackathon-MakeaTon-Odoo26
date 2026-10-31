@@ -50,9 +50,12 @@ export function StatCard({
             <span
               className={cn(
                 "inline-flex items-center gap-0.5 font-medium tabular-nums px-1.5 py-0.5 rounded",
-                delta.trend === "up" && "text-success bg-success-subtle border border-success-border",
-                delta.trend === "down" && "text-danger bg-danger-subtle border border-danger-border",
-                delta.trend === "neutral" && "text-text-muted bg-surface-raised border border-border"
+                delta.trend === "up" &&
+                  "text-success bg-success-subtle border border-success-border",
+                delta.trend === "down" &&
+                  "text-danger bg-danger-subtle border border-danger-border",
+                delta.trend === "neutral" &&
+                  "text-text-muted bg-surface-raised border border-border",
               )}
             >
               {delta.trend === "up" && <ArrowUpRight className="h-3 w-3" />}

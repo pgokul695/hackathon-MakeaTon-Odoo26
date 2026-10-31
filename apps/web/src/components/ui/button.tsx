@@ -14,12 +14,10 @@ const buttonVariants = cva(
           "bg-surface-raised text-text border border-border hover:bg-muted shadow-sm",
         outline:
           "border border-border bg-surface text-text hover:bg-surface-raised hover:text-text",
-        ghost:
-          "text-text hover:bg-surface-raised hover:text-text",
+        ghost: "text-text hover:bg-surface-raised hover:text-text",
         danger:
           "bg-danger text-danger-foreground shadow-sm hover:opacity-90 active:scale-[0.99]",
-        link:
-          "text-primary underline-offset-4 hover:underline p-0 h-auto",
+        link: "text-primary underline-offset-4 hover:underline p-0 h-auto",
       },
       size: {
         default: "h-9 px-4 py-2",
@@ -32,11 +30,12 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
@@ -51,7 +50,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       />
     );
-  }
+  },
 );
 Button.displayName = "Button";
 

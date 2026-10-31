@@ -1,5 +1,11 @@
 import * as React from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 interface ChartCardProps {
@@ -26,14 +32,10 @@ export function ChartCard({
             <CardDescription className="text-xs">{description}</CardDescription>
           )}
         </div>
-        {rangeFilter && (
-          <div className="shrink-0">{rangeFilter}</div>
-        )}
+        {rangeFilter && <div className="shrink-0">{rangeFilter}</div>}
       </CardHeader>
       <CardContent className="flex-1 pb-4">
-        <div className="h-[280px] w-full min-h-[280px]">
-          {children}
-        </div>
+        <div className="h-[280px] w-full min-h-[280px]">{children}</div>
       </CardContent>
     </Card>
   );

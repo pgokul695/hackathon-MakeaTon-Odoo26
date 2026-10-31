@@ -54,14 +54,21 @@ const customTooltipStyle = {
 export function SampleAreaChart() {
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <AreaChart data={mrrData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+      <AreaChart
+        data={mrrData}
+        margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+      >
         <defs>
           <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
             <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.4} />
             <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0.0} />
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+        <CartesianGrid
+          strokeDasharray="3 3"
+          stroke="var(--border)"
+          vertical={false}
+        />
         <XAxis
           dataKey="month"
           stroke="var(--text-muted)"
@@ -94,8 +101,15 @@ export function SampleAreaChart() {
 export function SampleBarChart() {
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <BarChart data={cashflowData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+      <BarChart
+        data={cashflowData}
+        margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+      >
+        <CartesianGrid
+          strokeDasharray="3 3"
+          stroke="var(--border)"
+          vertical={false}
+        />
         <XAxis
           dataKey="month"
           stroke="var(--text-muted)"
@@ -111,8 +125,18 @@ export function SampleBarChart() {
           tickFormatter={(v) => `₹${v / 1000}k`}
         />
         <Tooltip contentStyle={customTooltipStyle} />
-        <Bar dataKey="invoiced" name="Invoiced" fill="var(--chart-2)" radius={[3, 3, 0, 0]} />
-        <Bar dataKey="collected" name="Collected" fill="var(--chart-3)" radius={[3, 3, 0, 0]} />
+        <Bar
+          dataKey="invoiced"
+          name="Invoiced"
+          fill="var(--chart-2)"
+          radius={[3, 3, 0, 0]}
+        />
+        <Bar
+          dataKey="collected"
+          name="Collected"
+          fill="var(--chart-3)"
+          radius={[3, 3, 0, 0]}
+        />
       </BarChart>
     </ResponsiveContainer>
   );

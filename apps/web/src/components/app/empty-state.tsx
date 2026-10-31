@@ -21,7 +21,7 @@ export function EmptyState({
     <div
       className={cn(
         "flex min-h-[260px] flex-col items-center justify-center rounded-lg border border-dashed border-border p-8 text-center bg-surface/50",
-        className
+        className,
       )}
     >
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-raised border border-border text-text-muted mb-4">

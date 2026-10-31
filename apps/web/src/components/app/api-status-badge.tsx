@@ -3,7 +3,12 @@
 import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getLiveness } from "@/lib/api";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 export function ApiStatusBadge({ className }: { className?: string }) {
@@ -27,24 +32,30 @@ export function ApiStatusBadge({ className }: { className?: string }) {
               isConnected
                 ? "bg-success-subtle text-success border-success-border"
                 : "bg-danger-subtle text-danger border-danger-border",
-              className
+              className,
             )}
           >
             <span
               className={cn(
                 "h-2 w-2 rounded-full",
-                isConnected ? "bg-success animate-pulse" : "bg-danger"
+                isConnected ? "bg-success animate-pulse" : "bg-danger",
               )}
             />
             <span className="hidden sm:inline">
-              {isLoading ? "Checking..." : isConnected ? "API Connected" : "API Unreachable"}
+              {isLoading
+                ? "Checking..."
+                : isConnected
+                  ? "API Connected"
+                  : "API Unreachable"}
             </span>
           </div>
         </TooltipTrigger>
         <TooltipContent>
           <div className="space-y-1 text-xs">
             <p className="font-semibold">
-              {isConnected ? "FastAPI Backend Online" : "FastAPI Backend Unreachable"}
+              {isConnected
+                ? "FastAPI Backend Online"
+                : "FastAPI Backend Unreachable"}
             </p>
             <p className="text-text-muted">
               {isConnected

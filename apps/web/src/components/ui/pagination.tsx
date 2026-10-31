@@ -53,7 +53,7 @@ const PaginationLink = ({
       }),
       isActive && "border-primary text-primary font-semibold",
       "h-8 w-8 cursor-pointer select-none",
-      className
+      className,
     )}
     {...props}
   />
@@ -98,7 +98,10 @@ const PaginationEllipsis = ({
 }: React.ComponentProps<"span">) => (
   <span
     aria-hidden
-    className={cn("flex h-8 w-8 items-center justify-center text-text-muted", className)}
+    className={cn(
+      "flex h-8 w-8 items-center justify-center text-text-muted",
+      className,
+    )}
     {...props}
   >
     <MoreHorizontal className="h-4 w-4" />

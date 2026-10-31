@@ -20,14 +20,23 @@ import {
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 export const navItems = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Customers", href: "/customers", icon: Users },
   { label: "Subscriptions", href: "/subscriptions", icon: Repeat },
-  { label: "Quotation templates", href: "/quotation-templates", icon: FileText },
+  {
+    label: "Quotation templates",
+    href: "/quotation-templates",
+    icon: FileText,
+  },
   { label: "Invoices", href: "/invoices", icon: Receipt },
   { label: "Payments", href: "/payments", icon: CreditCard },
   { label: "Products", href: "/products", icon: Package },
@@ -60,12 +69,8 @@ export function Sidebar({
         id="app-sidebar"
         className={cn(
           "flex flex-col border-r border-border bg-surface transition-all duration-200 select-none",
-          isMobileDrawer
-            ? "w-full h-full"
-            : collapsed
-            ? "w-16"
-            : "w-60",
-          className
+          isMobileDrawer ? "w-full h-full" : collapsed ? "w-16" : "w-60",
+          className,
         )}
       >
         {/* Brand Header */}
@@ -108,7 +113,8 @@ export function Sidebar({
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive =
-              pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href));
+              pathname === item.href ||
+              (item.href !== "/dashboard" && pathname.startsWith(item.href));
 
             const linkContent = (
               <Link
@@ -120,11 +126,20 @@ export function Sidebar({
                   isActive
                     ? "bg-primary/10 text-primary font-semibold border border-primary/20"
                     : "text-text-muted hover:bg-surface-raised hover:text-text",
-                  collapsed && !isMobileDrawer && "justify-center px-0 h-9 w-9 mx-auto"
+                  collapsed &&
+                    !isMobileDrawer &&
+                    "justify-center px-0 h-9 w-9 mx-auto",
                 )}
               >
-                <Icon className={cn("h-4 w-4 shrink-0", isActive ? "text-primary" : "text-text-muted")} />
-                {(!collapsed || isMobileDrawer) && <span className="truncate">{item.label}</span>}
+                <Icon
+                  className={cn(
+                    "h-4 w-4 shrink-0",
+                    isActive ? "text-primary" : "text-text-muted",
+                  )}
+                />
+                {(!collapsed || isMobileDrawer) && (
+                  <span className="truncate">{item.label}</span>
+                )}
               </Link>
             );
 
@@ -156,11 +171,15 @@ export function Sidebar({
                   isDesignActive
                     ? "bg-primary/10 text-primary font-semibold border border-primary/20"
                     : "text-text-muted hover:bg-surface-raised hover:text-text",
-                  collapsed && !isMobileDrawer && "justify-center px-0 h-9 w-9 mx-auto"
+                  collapsed &&
+                    !isMobileDrawer &&
+                    "justify-center px-0 h-9 w-9 mx-auto",
                 )}
               >
                 <Sparkles className="h-4 w-4 shrink-0 text-primary" />
-                {(!collapsed || isMobileDrawer) && <span className="truncate">Design Preview</span>}
+                {(!collapsed || isMobileDrawer) && (
+                  <span className="truncate">Design Preview</span>
+                )}
               </Link>
             );
 

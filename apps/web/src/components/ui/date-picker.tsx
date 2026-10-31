@@ -5,7 +5,11 @@ import { format } from "date-fns";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 interface DatePickerProps {
   date?: Date;
@@ -21,7 +25,9 @@ export function DatePicker({
   className,
 }: DatePickerProps) {
   const [open, setOpen] = React.useState(false);
-  const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(date);
+  const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(
+    date,
+  );
 
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
@@ -43,16 +49,22 @@ export function DatePicker({
           className={cn(
             "w-[240px] justify-start text-left font-normal h-9",
             !selectedDate && "text-text-muted",
-            className
+            className,
           )}
         >
           <CalendarIcon className="mr-2 h-4 w-4 text-text-muted" />
-          {selectedDate ? format(selectedDate, "PPP") : <span>{placeholder}</span>}
+          {selectedDate ? (
+            format(selectedDate, "PPP")
+          ) : (
+            <span>{placeholder}</span>
+          )}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-3" align="start">
         <div className="space-y-3">
-          <label className="text-xs font-semibold text-text-muted uppercase">Select Date</label>
+          <label className="text-xs font-semibold text-text-muted uppercase">
+            Select Date
+          </label>
           <input
             type="date"
             value={selectedDate ? format(selectedDate, "yyyy-MM-dd") : ""}

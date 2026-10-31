@@ -24,15 +24,11 @@ const getSidebarSnapshot = () => {
 
 const getServerSnapshot = () => false;
 
-export default function AppLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   const collapsed = React.useSyncExternalStore(
     emptySubscribe,
     getSidebarSnapshot,
-    getServerSnapshot
+    getServerSnapshot,
   );
   const [mobileDrawerOpen, setMobileDrawerOpen] = React.useState(false);
 
@@ -58,7 +54,10 @@ export default function AppLayout({
 
       {/* Mobile Drawer Sidebar (<768px, including 375px) */}
       <Sheet open={mobileDrawerOpen} onOpenChange={setMobileDrawerOpen}>
-        <SheetContent side="left" className="p-0 w-64 border-r border-border bg-surface">
+        <SheetContent
+          side="left"
+          className="p-0 w-64 border-r border-border bg-surface"
+        >
           <Sidebar
             isMobileDrawer={true}
             onCloseMobileDrawer={() => setMobileDrawerOpen(false)}
@@ -70,9 +69,7 @@ export default function AppLayout({
       <div className="flex flex-1 flex-col overflow-hidden min-w-0">
         <Topbar onOpenMobileMenu={() => setMobileDrawerOpen(true)} />
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-          <div className="mx-auto max-w-7xl">
-            {children}
-          </div>
+          <div className="mx-auto max-w-7xl">{children}</div>
         </main>
       </div>
     </div>

@@ -20,7 +20,7 @@ export function PageHeader({
     <div
       className={cn(
         "flex flex-col gap-3 pb-6 border-b border-border sm:flex-row sm:items-center sm:justify-between",
-        className
+        className,
       )}
     >
       <div className="space-y-1">
@@ -31,15 +31,11 @@ export function PageHeader({
           {badge}
         </div>
         {description && (
-          <p className="text-xs text-text-muted sm:text-sm">
-            {description}
-          </p>
+          <p className="text-xs text-text-muted sm:text-sm">{description}</p>
         )}
       </div>
       {actions && (
-        <div className="flex items-center gap-2.5 shrink-0">
-          {actions}
-        </div>
+        <div className="flex items-center gap-2.5 shrink-0">{actions}</div>
       )}
     </div>
   );

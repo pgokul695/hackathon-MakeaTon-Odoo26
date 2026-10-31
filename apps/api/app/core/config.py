@@ -1,26 +1,8 @@
 import json
-from typing import Annotated, Literal
+from typing import Literal
 
-from pydantic import BeforeValidator, model_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
-
-def parse_cors_origins(v: str | list[str]) -> list[str]:
-    if isinstance(v, list):
-        return v
-    if isinstance(v, str):
-        v = v.strip()
-        if not v:
-            return []
-        if v.startswith("[") and v.endswith("]"):
-            try:
-                parsed = json.loads(v)
-                if isinstance(parsed, list):
-                    return [str(item).strip() for item in parsed]
-            except Exception:
-                pass
-        return [item.strip() for item in v.split(",") if item.strip()]
-    return []
 
 
 class Settings(BaseSettings):
@@ -40,10 +22,29 @@ class Settings(BaseSettings):
     # Application URLs & CORS
     APP_BASE_URL: str = "http://localhost:8000"
     FRONTEND_URL: str = "http://localhost:3000"
-    CORS_ORIGINS: Annotated[list[str], BeforeValidator(parse_cors_origins)] = [
+    CORS_ORIGINS: list[str] | str = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ]
+
+    @field_validator("CORS_ORIGINS", mode="after")
+    @classmethod
+    def assemble_cors_origins(cls, v: str | list[str]) -> list[str]:
+        if isinstance(v, list):
+            return v
+        if isinstance(v, str):
+            s = v.strip()
+            if not s:
+                return []
+            if s.startswith("[") and s.endswith("]"):
+                try:
+                    parsed = json.loads(s)
+                    if isinstance(parsed, list):
+                        return [str(item).strip() for item in parsed]
+                except Exception:
+                    pass
+            return [item.strip() for item in s.split(",") if item.strip()]
+        return []
 
     # Currency
     DEFAULT_CURRENCY: str = "INR"

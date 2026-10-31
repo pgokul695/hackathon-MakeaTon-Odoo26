@@ -58,8 +58,12 @@ export function Topbar({ onOpenMobileMenu }: TopbarProps) {
           <DropdownMenuContent align="end" className="w-52">
             <DropdownMenuLabel>
               <div className="flex flex-col space-y-0.5">
-                <p className="text-xs font-semibold text-text">Brightloop Staff</p>
-                <p className="text-[11px] text-text-muted truncate">admin@brightloop.software</p>
+                <p className="text-xs font-semibold text-text">
+                  Brightloop Staff
+                </p>
+                <p className="text-[11px] text-text-muted truncate">
+                  admin@brightloop.software
+                </p>
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />

@@ -32,7 +32,11 @@ export function DataTableShell({
         <div className="flex flex-col items-center justify-between gap-3 px-1 sm:flex-row text-xs text-text-muted">
           {totalItems !== undefined && (
             <div>
-              Total <span className="font-medium text-text tabular-nums">{totalItems}</span> records
+              Total{" "}
+              <span className="font-medium text-text tabular-nums">
+                {totalItems}
+              </span>{" "}
+              records
             </div>
           )}
           {pagination && <div className="ml-auto">{pagination}</div>}

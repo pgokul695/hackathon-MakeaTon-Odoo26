@@ -18,12 +18,17 @@ export function ThemeToggle() {
   const mounted = React.useSyncExternalStore(
     emptySubscribe,
     () => true,
-    () => false
+    () => false,
   );
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" className="h-8 w-8 text-text-muted" disabled>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="h-8 w-8 text-text-muted"
+        disabled
+      >
         <Sun className="h-4 w-4" />
         <span className="sr-only">Toggle theme</span>
       </Button>

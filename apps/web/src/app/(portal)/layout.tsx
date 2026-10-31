@@ -30,13 +30,28 @@ export default function CustomerPortalLayout({
             </Link>
 
             <nav className="hidden sm:flex items-center gap-1 text-xs font-medium">
-              <Button asChild variant="ghost" size="sm" className="h-8 text-text-muted hover:text-text">
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="h-8 text-text-muted hover:text-text"
+              >
                 <Link href="/portal/subscriptions">Subscriptions</Link>
               </Button>
-              <Button asChild variant="ghost" size="sm" className="h-8 text-text-muted hover:text-text">
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="h-8 text-text-muted hover:text-text"
+              >
                 <Link href="/portal/invoices">Invoices</Link>
               </Button>
-              <Button asChild variant="ghost" size="sm" className="h-8 text-text-muted hover:text-text">
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="h-8 text-text-muted hover:text-text"
+              >
                 <Link href="/portal/account">Account</Link>
               </Button>
             </nav>

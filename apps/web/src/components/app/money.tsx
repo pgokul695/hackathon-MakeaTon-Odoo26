@@ -23,7 +23,8 @@ export function Money({
   showSign = false,
   className,
 }: MoneyProps) {
-  const numericAmount = typeof amount === "string" ? parseFloat(amount) : Number(amount ?? 0);
+  const numericAmount =
+    typeof amount === "string" ? parseFloat(amount) : Number(amount ?? 0);
 
   const formatted = React.useMemo(() => {
     if (isNaN(numericAmount)) {
@@ -43,13 +44,20 @@ export function Money({
       // Fallback if locale or currency is unrecognized
       return `${currency} ${numericAmount.toFixed(minimumFractionDigits)}`;
     }
-  }, [numericAmount, currency, locale, minimumFractionDigits, maximumFractionDigits, showSign]);
+  }, [
+    numericAmount,
+    currency,
+    locale,
+    minimumFractionDigits,
+    maximumFractionDigits,
+    showSign,
+  ]);
 
   return (
     <span
       className={cn(
         "tabular-nums font-mono font-medium tracking-tight",
-        className
+        className,
       )}
     >
       {formatted}
