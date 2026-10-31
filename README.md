@@ -179,3 +179,34 @@ Brightloop utilizes the transactional outbox pattern to decouple database transa
 4. **Customer Ownership Scoping**: `scope_to_owner()` automatically confines customer queries to their own tenant records.
 5. **Brute-Force Lockout & Uniformity**: Accounts lock for 15 minutes after 5 consecutive failures. Generic messages prevent user enumeration.
 
+---
+
+## Phase 2: Catalog & Pricing Engine Setup
+
+### 1. Catalog Models & Data Architecture
+- **Products & Variants**: Multi-attribute variants with price adjustments (`Brand: Odoo +560.00`). Derived margin calculations.
+- **Taxes**: Support for inclusive/exclusive pricing and scopes (`all`, `product_types`, `specific_products`).
+- **Discounts**: Support for `fixed` and `percentage` discounts across `products` and `subscription` scopes with threshold and date boundaries.
+- **Plans**: Recurring billing periods (`daily`, `weekly`, `monthly`, `yearly`), minimum order quantities, and lifecycle flags (`auto_close`, `closable`, `pausable`, `renewable`).
+- **Quotation Templates**: Reusable quotation setups with lines, product variant selections, quantity validation, and live pricing preview calculations.
+
+### 2. Catalog Seeding (Idempotent)
+Populate realistic catalog demo data:
+```bash
+cd apps/api
+.venv/bin/python -m app.cli seed-catalog
+```
+Running the seed command multiple times is safe and changes nothing if records already exist. In production environments, `--force` is required.
+
+### 3. Pricing Engine (Pure Functional)
+- Implemented in `apps/api/app/domain/pricing/` with zero database or network dependencies.
+- Handles effective variant unit pricing, tax resolution, inclusive tax base extraction, and pre-tax discount evaluations with deterministic best-wins tie breaking.
+- Exposed via `POST /api/v1/pricing/preview`.
+
+### ADR 0003: Deterministic Pricing Engine & Discount Rules
+1. **Pure Functional Domain**: The pricing engine is decoupled from database models and network I/O, facilitating 100% testable deterministic calculations across quotation previews, subscriptions, and invoicing.
+2. **Exact Decimal Arithmetic**: Uses Python `Decimal` and `ROUND_HALF_UP` to two decimal places per line item. Grand totals are the exact sum of rounded line amounts.
+3. **Inclusive & Exclusive Tax Resolution**: Handles mixed taxes per line item. Inclusive base: $\text{Base} = \frac{\text{Gross}}{1 + \sum r_i}$.
+4. **Pre-Tax Discounts**: Discounts apply before tax. Line-level discounts apply to eligible products; subscription-level discounts apply across the order subtotal. Best-wins rule with deterministic tie-breaking (highest savings, oldest start date, lowest ID). Recurring plan fees are exempt from discounts.
+
+
