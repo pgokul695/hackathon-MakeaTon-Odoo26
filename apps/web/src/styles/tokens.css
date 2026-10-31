@@ -1,0 +1,129 @@
+/* ==========================================================================
+   BRIGHTLOOP DESIGN SYSTEM TOKENS
+   Single source of truth for colors, elevations, radii, and typography.
+   No other file in this codebase may hardcode hex or color values.
+   ========================================================================== */
+
+:root {
+  /* Light Theme */
+  --background: #f6f8fc;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --border: #dde4ef;
+  --text: #0b1424;
+  --text-muted: #5b6b82;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --ring: #2563eb;
+
+  /* Aliases for shadcn compatibility */
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--text);
+  --muted: #eef2f8;
+  --muted-foreground: var(--text-muted);
+  --accent: #f0f4fa;
+  --accent-foreground: var(--text);
+  --input: var(--border);
+
+  /* Semantic - Light */
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --success-subtle: #f0fdf4;
+  --success-border: #bbf7d0;
+
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --warning-subtle: #fffbeb;
+  --warning-border: #fde68a;
+
+  --danger: #b91c1c;
+  --danger-foreground: #ffffff;
+  --danger-subtle: #fef2f2;
+  --danger-border: #fecaca;
+
+  --info: #0284c7;
+  --info-foreground: #ffffff;
+  --info-subtle: #f0f9ff;
+  --info-border: #bae6fd;
+
+  /* Chart Palette - Light (Readable, theme-aware for Recharts) */
+  --chart-1: #2563eb;
+  --chart-2: #0284c7;
+  --chart-3: #0d9488;
+  --chart-4: #d97706;
+  --chart-5: #7c3aed;
+  --chart-6: #475569;
+
+  /* Radii Scale */
+  --radius-sm: 0.25rem;  /* 4px */
+  --radius-md: 0.375rem; /* 6px */
+  --radius-lg: 0.5rem;   /* 8px */
+  --radius: var(--radius-md);
+
+  /* Shadows - Subtle 1px borders and slight elevation */
+  --shadow-sm: 0 1px 2px 0 rgba(11, 20, 36, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(11, 20, 36, 0.06), 0 2px 4px -2px rgba(11, 20, 36, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(11, 20, 36, 0.08), 0 4px 6px -4px rgba(11, 20, 36, 0.04);
+}
+
+.dark {
+  /* Dark Theme */
+  --background: #0a1424;
+  --surface: #0f1c30;
+  --surface-raised: #14243b;
+  --border: #1f3252;
+  --text: #e6edf7;
+  --text-muted: #8da2bf;
+  --primary: #4c8dff;
+  --primary-foreground: #06101f;
+  --ring: #4c8dff;
+
+  /* Aliases for shadcn compatibility */
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--text);
+  --muted: #14243b;
+  --muted-foreground: var(--text-muted);
+  --accent: #192a42;
+  --accent-foreground: var(--text);
+  --input: var(--border);
+
+  /* Semantic - Dark */
+  --success: #4ade80;
+  --success-foreground: #052e16;
+  --success-subtle: #0f291e;
+  --success-border: #1a4a35;
+
+  --warning: #fbbf24;
+  --warning-foreground: #451a03;
+  --warning-subtle: #2d2008;
+  --warning-border: #523b0d;
+
+  --danger: #f87171;
+  --danger-foreground: #450a0a;
+  --danger-subtle: #2a1215;
+  --danger-border: #4d1c21;
+
+  --info: #38bdf8;
+  --info-foreground: #082f49;
+  --info-subtle: #0c2638;
+  --info-border: #15415f;
+
+  /* Chart Palette - Dark (Vibrant contrast on dark surfaces) */
+  --chart-1: #4c8dff;
+  --chart-2: #38bdf8;
+  --chart-3: #2dd4bf;
+  --chart-4: #fbbf24;
+  --chart-5: #a78bfa;
+  --chart-6: #94a3b8;
+
+  /* Shadows - Dark mode depth driven by 1px borders & surface-raised */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+}
