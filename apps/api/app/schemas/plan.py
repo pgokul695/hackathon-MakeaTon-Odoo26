@@ -70,6 +70,9 @@ class PlanResponse(BaseModel):
     updated_at: datetime
 
 
+PlanItem = PlanResponse
+
+
 class PlanListResponse(BaseModel):
     items: list[PlanResponse]
     next_cursor: str | None

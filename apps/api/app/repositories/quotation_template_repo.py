@@ -281,3 +281,6 @@ class QuotationTemplateRepository:
                 line_map[line_id].sort_order = order
         session.flush()
         return sorted(lines, key=lambda line: line.sort_order)
+
+
+quotation_template_repo = QuotationTemplateRepository()

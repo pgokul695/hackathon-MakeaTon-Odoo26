@@ -1,14 +1,14 @@
-# Brightloop Subscription Management Platform &bull; Entity Relationship Diagram (Catalog & Core)
+# Brightloop Subscription Management Platform &bull; Entity Relationship Diagram
 
-This document visualizes the database schema for Brightloop's core platform and Phase 2 catalog models.
+This document visualizes the database schema for Brightloop's core platform, Phase 2 catalog models, and Phase 3 subscription lifecycle entities.
 
 ```mermaid
 erDiagram
-    users ||--o| customer_profiles : "1:1 profile"
+    users ||--o| customers : "optional 1:1 portal login"
     users ||--o{ refresh_tokens : "owns sessions"
     users ||--o{ password_reset_tokens : "requests"
     users ||--o{ email_verification_tokens : "receives"
-    users ||--o{ invitations : "invites (admin)"
+    users ||--o{ invitations : "invites (admin/staff)"
     users ||--o{ audit_log : "actor"
 
     products ||--o{ product_variants : "has variants"
@@ -23,6 +23,18 @@ erDiagram
     products ||--o{ quotation_template_lines : "referenced by line (RESTRICT)"
     quotation_template_lines ||--o{ template_line_variants : "specifies variants"
     product_variants ||--o{ template_line_variants : "selected variant"
+
+    customers ||--o{ subscriptions : "owns (RESTRICT)"
+    plans ||--o{ subscriptions : "governs billing (RESTRICT)"
+    payment_terms ||--o{ subscriptions : "due terms (RESTRICT)"
+    quotation_templates ||--o| subscriptions : "provenance template (SET NULL)"
+    subscriptions ||--o{ subscriptions : "renewal_of (SET NULL)"
+    subscriptions ||--o{ subscription_lines : "contains lines (CASCADE)"
+    products ||--o{ subscription_lines : "product (RESTRICT)"
+    subscription_lines ||--o{ subscription_line_variants : "variants"
+    product_variants ||--o{ subscription_line_variants : "selected variant (RESTRICT)"
+    subscriptions ||--o{ subscription_events : "timeline events (CASCADE)"
+    users ||--o{ subscription_events : "actor (SET NULL)"
 
     users {
         uuid id PK
@@ -39,13 +51,27 @@ erDiagram
         timestamp updated_at
     }
 
-    customer_profiles {
+    customers {
         uuid id PK
-        uuid user_id FK,UK "RESTRICT"
-        string company_name
-        string phone
+        string name "contact person"
+        string company_name "nullable"
+        string email "lowercased unique active"
+        string phone "nullable"
         jsonb billing_address
-        string tax_id
+        string tax_id "GSTIN / VAT"
+        text notes
+        uuid user_id FK,UK "optional portal user"
+        boolean is_active
+        uuid created_by FK "staff/admin user"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    payment_terms {
+        uuid id PK
+        string name "e.g. Net 30"
+        integer days_due "0 = Immediate"
+        boolean is_active
         timestamp created_at
         timestamp updated_at
     }
@@ -156,5 +182,64 @@ erDiagram
     template_line_variants {
         uuid line_id PK,FK "CASCADE"
         uuid variant_id PK,FK "RESTRICT"
+    }
+
+    subscriptions {
+        uuid id PK
+        string number UK "SUB-000123 seq, trgm GIN"
+        uuid customer_id FK "RESTRICT"
+        uuid plan_id FK "RESTRICT"
+        uuid template_id FK "SET NULL"
+        uuid renewal_of_id FK "SET NULL"
+        string status "draft | quotation | confirmed | active | closed"
+        date start_date
+        date expiry_date "> start_date"
+        uuid payment_term_id FK "RESTRICT"
+        text notes
+        boolean is_paused
+        timestamp paused_at
+        date quotation_date
+        date valid_until
+        timestamp confirmed_at
+        timestamp activated_at
+        timestamp closed_at
+        string close_reason "completed | cancelled | customer_request | non_payment | other"
+        text close_note
+        date next_billing_date
+        date last_invoiced_through
+        numeric subtotal "snapshot period estimate"
+        numeric discount_total "snapshot period estimate"
+        numeric tax_total "snapshot period estimate"
+        numeric grand_total "snapshot period estimate"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    subscription_lines {
+        uuid id PK
+        uuid subscription_id FK "CASCADE"
+        uuid product_id FK "RESTRICT"
+        integer quantity ">= 1 and >= plan.min_quantity"
+        numeric unit_price "snapshot locked at save"
+        integer sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    subscription_line_variants {
+        uuid line_id PK,FK "CASCADE"
+        uuid variant_id PK,FK "RESTRICT"
+    }
+
+    subscription_events {
+        uuid id PK
+        uuid subscription_id FK "CASCADE"
+        string type "created | status_changed | paused | resumed | lines_changed | validity_extended | renewed | note"
+        string from_status
+        string to_status
+        uuid actor_user_id FK "SET NULL (null for worker)"
+        text reason
+        jsonb metadata
+        timestamp created_at
     }
 ```

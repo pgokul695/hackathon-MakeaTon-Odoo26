@@ -1,0 +1,9 @@
+Access Your Brightloop Customer Portal
+
+Hello {{ name | default('Valued Customer') }},
+
+You've been invited to access the Brightloop Customer Portal to manage your subscriptions, view quotations, and manage billing details.
+
+Activate your portal account: {{ frontend_url }}/accept-invite?token={{ token }}
+
+This invitation link will expire in 7 days.

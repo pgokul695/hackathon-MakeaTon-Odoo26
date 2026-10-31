@@ -1,0 +1,12 @@
+Subscription {{ number }} Confirmed
+
+Hello {{ customer_name | default('Valued Customer') }},
+
+Your subscription on the {{ plan_name }} has been officially confirmed!
+
+- Subscription Number: {{ number }}
+- Start Date: {{ start_date }}
+- Expiry Date: {{ expiry_date }}
+- Estimated Period Total: {{ currency }} {{ grand_total }}
+
+Your subscription will activate automatically on {{ start_date }}. Thank you for choosing Brightloop!

@@ -14,6 +14,7 @@ from sqlalchemy.pool import StaticPool
 os.environ["ENVIRONMENT"] = "test"
 os.environ["DATABASE_URL"] = "sqlite:///:memory:"
 
+import app.models  # noqa: F401
 from app.core.rate_limit import rate_limiter
 from app.core.security import create_access_token, hash_password
 from app.db.base import Base
@@ -24,8 +25,8 @@ from app.repositories import user_repo
 
 # SQLite in-memory engine for fast, isolated test execution
 test_engine = create_engine(
-    "sqlite:///:memory:",
-    connect_args={"check_same_thread": False},
+    "sqlite:///file:memdb_test?mode=memory&cache=shared&uri=true",
+    connect_args={"check_same_thread": False, "uri": True},
     poolclass=StaticPool,
 )
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)

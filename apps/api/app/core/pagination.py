@@ -53,6 +53,38 @@ class KeysetPage[T]:
     has_more: bool
 
 
+KeysetResponse = KeysetPage
+
+
+def paginate_query(
+    session: Any,
+    query: Any,
+    model: Any,
+    params: KeysetParams,
+    default_sort_field: str = "created_at",
+    default_sort_direction: str = "desc",
+) -> KeysetPage[Any]:
+    _ = default_sort_direction
+    sort_column = getattr(model, params.sort_by, None) or getattr(model, default_sort_field)
+    paginated_query = apply_keyset_pagination(
+        query=query,
+        model=model,
+        sort_column=sort_column,
+        params=params,
+    )
+    results = list(session.execute(paginated_query).unique().scalars().all())
+    has_more = len(results) > params.limit
+    items = results[: params.limit]
+
+    next_cursor = None
+    if has_more and items:
+        last_item = items[-1]
+        last_val = getattr(last_item, sort_column.key)
+        next_cursor = encode_cursor(last_val, last_item.id)
+
+    return KeysetPage(items=items, next_cursor=next_cursor, has_more=has_more)
+
+
 def get_keyset_params(
     limit: int = 25,
     cursor: str | None = None,

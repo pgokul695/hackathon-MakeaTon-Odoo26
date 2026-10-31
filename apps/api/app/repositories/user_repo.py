@@ -8,14 +8,15 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, joinedload
 
-from app.models.user import CustomerProfile, User, UserRole
+from app.models.customer import Customer
+from app.models.user import User, UserRole
 
 
 class UserRepository:
     def get_by_id(self, session: Session, user_id: uuid.UUID) -> User | None:
         return (
             session.execute(
-                select(User).options(joinedload(User.customer_profile)).where(User.id == user_id)
+                select(User).options(joinedload(User.customer)).where(User.id == user_id)
             )
             .unique()
             .scalar_one_or_none()
@@ -26,7 +27,7 @@ class UserRepository:
         return (
             session.execute(
                 select(User)
-                .options(joinedload(User.customer_profile))
+                .options(joinedload(User.customer))
                 .where(func.lower(User.email) == normalized)
             )
             .unique()
@@ -59,21 +60,29 @@ class UserRepository:
         self,
         session: Session,
         user_id: uuid.UUID,
+        name: str | None = None,
+        email: str | None = None,
         company_name: str | None = None,
         phone: str | None = None,
         billing_address: dict | None = None,
         tax_id: str | None = None,
-    ) -> CustomerProfile:
-        profile = CustomerProfile(
+    ) -> Customer:
+        user = session.get(User, user_id)
+        cust_name = name or (user.full_name if user else "Customer")
+        cust_email = email or (user.email if user else "")
+        customer = Customer(
             user_id=user_id,
+            name=cust_name,
+            email=cust_email.lower(),
             company_name=company_name.strip() if company_name else None,
             phone=phone.strip() if phone else None,
             billing_address=billing_address or {},
             tax_id=tax_id.strip() if tax_id else None,
+            is_active=True,
         )
-        session.add(profile)
+        session.add(customer)
         session.flush()
-        return profile
+        return customer
 
     def update_last_login(self, session: Session, user: User) -> None:
         user.last_login_at = datetime.now(UTC)
@@ -145,7 +154,7 @@ class UserRepository:
         """
         stmt = (
             select(User)
-            .options(joinedload(User.customer_profile))
+            .options(joinedload(User.customer))
             .order_by(User.created_at.desc(), User.id.desc())
         )
 

@@ -90,6 +90,41 @@ def demo_perm_portal_own(
     return {"message": "Granted permission portal:own", "user_id": str(user.id)}
 
 
+@router.get("/perm/customer-read")
+def demo_perm_customer_read(
+    user: User = Depends(require_permissions(Permission.CUSTOMER_READ)),
+) -> dict[str, Any]:
+    return {"message": "Granted permission customer:read", "user_id": str(user.id)}
+
+
+@router.get("/perm/customer-write")
+def demo_perm_customer_write(
+    user: User = Depends(require_permissions(Permission.CUSTOMER_WRITE)),
+) -> dict[str, Any]:
+    return {"message": "Granted permission customer:write", "user_id": str(user.id)}
+
+
+@router.get("/perm/payment-term-read")
+def demo_perm_payment_term_read(
+    user: User = Depends(require_permissions(Permission.PAYMENT_TERM_READ)),
+) -> dict[str, Any]:
+    return {"message": "Granted permission payment_term:read", "user_id": str(user.id)}
+
+
+@router.get("/perm/payment-term-write")
+def demo_perm_payment_term_write(
+    user: User = Depends(require_permissions(Permission.PAYMENT_TERM_WRITE)),
+) -> dict[str, Any]:
+    return {"message": "Granted permission payment_term:write", "user_id": str(user.id)}
+
+
+@router.get("/perm/subscription-close")
+def demo_perm_subscription_close(
+    user: User = Depends(require_permissions(Permission.SUBSCRIPTION_CLOSE)),
+) -> dict[str, Any]:
+    return {"message": "Granted permission subscription:close", "user_id": str(user.id)}
+
+
 @router.get("/scoped-data")
 def demo_scoped_data(
     user: User = Depends(get_current_user),

@@ -212,3 +212,6 @@ class DiscountRepository:
         discount.is_active = True
         session.flush()
         return discount
+
+
+discount_repo = DiscountRepository()

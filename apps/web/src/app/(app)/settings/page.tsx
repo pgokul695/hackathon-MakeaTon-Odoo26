@@ -71,6 +71,26 @@ export default function SettingsPage() {
             </p>
           </CardContent>
         </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Billing & Payment Terms</CardTitle>
+            <CardDescription className="text-xs">
+              Manage net days due and invoice payment schedules
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-xs text-text-muted">
+              Configure payment terms (Immediate, Net 15, Net 30, Net 45) applied to customer subscriptions.
+            </p>
+            <a
+              href="/settings/payment-terms"
+              className="inline-flex items-center text-xs font-medium text-primary hover:underline gap-1"
+            >
+              Configure Payment Terms &rarr;
+            </a>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

@@ -1,0 +1,42 @@
+{% extends "email/base.html" %}
+
+{% block content %}
+<h1 style="margin: 0 0 16px 0; font-size: 20px; font-weight: 600; color: #0c2a4d; line-height: 28px;">Your Quotation {{ number }} is Ready</h1>
+
+<p style="margin: 0 0 16px 0;">Hello {{ customer_name | default('Valued Customer') }},</p>
+
+<p style="margin: 0 0 24px 0;">We have prepared a subscription quotation for your review on the <strong>{{ plan_name }}</strong>.</p>
+
+<div style="background-color: #f6f8fb; border: 1px solid #e1e7f0; border-radius: 6px; padding: 16px; margin: 0 0 24px 0;">
+  <table role="presentation" border="0" cellpadding="4" cellspacing="0" width="100%" style="font-size: 14px; color: #1e334d;">
+    <tr>
+      <td><strong>Quotation Number:</strong></td>
+      <td align="right">{{ number }}</td>
+    </tr>
+    <tr>
+      <td><strong>Plan:</strong></td>
+      <td align="right">{{ plan_name }} ({{ billing_period }})</td>
+    </tr>
+    <tr>
+      <td><strong>Valid Until:</strong></td>
+      <td align="right">{{ valid_until }}</td>
+    </tr>
+    <tr>
+      <td><strong>Estimated Period Total:</strong></td>
+      <td align="right" style="font-size: 16px; font-weight: 600; color: #1d56b8;">{{ currency }} {{ grand_total }}</td>
+    </tr>
+  </table>
+</div>
+
+{% if portal_url %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 28px 0;">
+  <tr>
+    <td align="left">
+      <a href="{{ portal_url }}" target="_blank" style="display: inline-block; padding: 12px 24px; font-size: 14px; font-weight: 600; color: #ffffff; background-color: #1d56b8; text-decoration: none; border-radius: 6px;">View in Customer Portal</a>
+    </td>
+  </tr>
+</table>
+{% endif %}
+
+<p style="margin: 0 0 8px 0; font-size: 13px; color: #5a6e85;">Please contact your sales representative or reply to this email to accept or adjust this quotation.</p>
+{% endblock %}

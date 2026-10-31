@@ -8,17 +8,11 @@ export type SubscriptionState =
 export type InvoiceState =
   "draft" | "confirmed" | "paid" | "cancelled" | "overdue";
 
-type StatusBadgeProps =
-  | {
-      type: "subscription";
-      status: SubscriptionState;
-      className?: string;
-    }
-  | {
-      type: "invoice";
-      status: InvoiceState;
-      className?: string;
-    };
+export interface StatusBadgeProps {
+  type?: "subscription" | "invoice";
+  status: SubscriptionState | InvoiceState | string;
+  className?: string;
+}
 
 const statusConfig: Record<
   string,
@@ -85,7 +79,7 @@ const statusConfig: Record<
   },
 };
 
-export function StatusBadge({ type, status, className }: StatusBadgeProps) {
+export function StatusBadge({ type = "subscription", status, className }: StatusBadgeProps) {
   const key = `${type}:${status}`;
   const config = statusConfig[key] || {
     label: status,

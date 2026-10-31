@@ -175,3 +175,6 @@ class PlanRepository:
         plan.is_active = True
         session.flush()
         return plan
+
+
+plan_repo = PlanRepository()

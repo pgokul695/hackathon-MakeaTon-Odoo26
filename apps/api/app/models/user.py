@@ -1,16 +1,15 @@
 import enum
-import uuid
 from datetime import datetime
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Optional
 
-from sqlalchemy import JSON, Boolean, DateTime, Enum, ForeignKey, Index, Integer, String, func
-from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy import Boolean, DateTime, Enum, Index, Integer, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import BaseModel
 
 if TYPE_CHECKING:
     from app.models.audit import AuditLog
+    from app.models.customer import Customer
     from app.models.invitation import Invitation
     from app.models.token import EmailVerificationToken, PasswordResetToken, RefreshToken
 
@@ -47,11 +46,11 @@ class User(BaseModel):
     locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     # Relationships
-    customer_profile: Mapped[Optional["CustomerProfile"]] = relationship(
-        "CustomerProfile",
+    customer: Mapped[Optional["Customer"]] = relationship(
+        "Customer",
         back_populates="user",
         uselist=False,
-        cascade="all, delete-orphan",
+        foreign_keys="Customer.user_id",
     )
     refresh_tokens: Mapped[list["RefreshToken"]] = relationship(
         "RefreshToken", back_populates="user", cascade="all, delete-orphan"
@@ -73,27 +72,8 @@ class User(BaseModel):
         foreign_keys="AuditLog.actor_user_id",
     )
 
+    @property
+    def customer_profile(self) -> Optional["Customer"]:
+        return self.customer
+
     __table_args__ = (Index("ix_users_email_lower", func.lower(email), unique=True),)
-
-
-class CustomerProfile(BaseModel):
-    __tablename__ = "customer_profiles"
-
-    user_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True),
-        ForeignKey("users.id", ondelete="CASCADE"),
-        unique=True,
-        nullable=False,
-        index=True,
-    )
-    company_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
-    phone: Mapped[str | None] = mapped_column(String(50), nullable=True)
-    billing_address: Mapped[dict[str, Any] | None] = mapped_column(
-        JSON().with_variant(JSONB, "postgresql"),
-        nullable=True,
-        default=None,
-    )
-    tax_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
-
-    # Relationship
-    user: Mapped["User"] = relationship("User", back_populates="customer_profile")

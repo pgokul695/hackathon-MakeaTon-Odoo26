@@ -19,6 +19,13 @@ from app.schemas.catalog_lookups import (
     LookupProductItem,
     LookupTaxItem,
 )
+from app.schemas.customer import (
+    CustomerCreateRequest,
+    CustomerPortalInviteResponse,
+    CustomerResponse,
+    CustomerSummary,
+    CustomerUpdateRequest,
+)
 from app.schemas.discount import (
     DiscountCreate,
     DiscountListResponse,
@@ -28,6 +35,11 @@ from app.schemas.discount import (
 from app.schemas.invitation import (
     InvitationResponse,
     InviteStaffRequest,
+)
+from app.schemas.payment_term import (
+    PaymentTermCreateRequest,
+    PaymentTermResponse,
+    PaymentTermUpdateRequest,
 )
 from app.schemas.plan import (
     PlanCreate,
@@ -64,6 +76,21 @@ from app.schemas.quotation_template import (
     TemplateLineResponse,
     TemplateLineUpdate,
 )
+from app.schemas.subscription import (
+    ActionCapabilityResponse,
+    SubscriptionActionReasonRequest,
+    SubscriptionChangeLinesRequest,
+    SubscriptionCountsResponse,
+    SubscriptionCreateRequest,
+    SubscriptionDetailResponse,
+    SubscriptionEventResponse,
+    SubscriptionExtendValidityRequest,
+    SubscriptionItem,
+    SubscriptionLineCreateRequest,
+    SubscriptionLineResponse,
+    SubscriptionSendQuotationRequest,
+    SubscriptionUpdateRequest,
+)
 from app.schemas.tax import (
     TaxCreate,
     TaxListResponse,
@@ -96,6 +123,15 @@ __all__ = [
     "UserListResponse",
     "UserResponse",
     "VerifyEmailRequest",
+    # Customers & Payment Terms (Phase 3)
+    "CustomerCreateRequest",
+    "CustomerUpdateRequest",
+    "CustomerResponse",
+    "CustomerSummary",
+    "CustomerPortalInviteResponse",
+    "PaymentTermCreateRequest",
+    "PaymentTermUpdateRequest",
+    "PaymentTermResponse",
     # Products & Variants
     "ProductCreate",
     "ProductUpdate",
@@ -131,6 +167,20 @@ __all__ = [
     "TemplateLineResponse",
     "TemplateLineReorderItem",
     "TemplateLineReorderRequest",
+    # Subscriptions (Phase 3)
+    "SubscriptionCreateRequest",
+    "SubscriptionUpdateRequest",
+    "SubscriptionLineCreateRequest",
+    "SubscriptionChangeLinesRequest",
+    "SubscriptionActionReasonRequest",
+    "SubscriptionExtendValidityRequest",
+    "SubscriptionSendQuotationRequest",
+    "SubscriptionCountsResponse",
+    "ActionCapabilityResponse",
+    "SubscriptionLineResponse",
+    "SubscriptionEventResponse",
+    "SubscriptionItem",
+    "SubscriptionDetailResponse",
     # Pricing & Lookups
     "PricingPreviewLineInput",
     "PricingPreviewRequest",

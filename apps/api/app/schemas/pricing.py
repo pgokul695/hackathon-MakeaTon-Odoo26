@@ -14,6 +14,9 @@ class PricingPreviewLineInput(BaseModel):
     unit_price_override: Decimal | None = Field(default=None, ge=0)
 
 
+PricingPreviewLine = PricingPreviewLineInput
+
+
 class PricingPreviewRequest(BaseModel):
     plan_id: UUID | None = None
     on_date: date | None = None
@@ -28,6 +31,9 @@ class TaxBreakdownResponse(BaseModel):
     rate_percent: PercentStr
     price_included: bool
     amount: MoneyStr
+
+
+TaxBreakdown = TaxBreakdownResponse
 
 
 class PricedLineItemResponse(BaseModel):

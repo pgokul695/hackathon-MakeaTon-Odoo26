@@ -46,8 +46,14 @@ class Settings(BaseSettings):
             return [item.strip() for item in s.split(",") if item.strip()]
         return []
 
-    # Currency
+    # Currency & Business Time
     DEFAULT_CURRENCY: str = "INR"
+    BUSINESS_TIMEZONE: str = "Asia/Kolkata"
+
+    # Subscription settings
+    SUBSCRIPTION_NUMBER_PREFIX: str = "SUB-"
+    SUBSCRIPTION_DEFAULT_VALIDITY_DAYS: int = 30
+    NOTIFY_CUSTOMER_ON_LIFECYCLE: bool = True
 
     # Phase 1: Authentication & Email
     JWT_SECRET: str = "dev_secret_key_change_in_production"

@@ -48,6 +48,31 @@ RBAC_MATRIX = [
     ("/api/v1/_rbac-demo/perm/portal-own", UserRole.STAFF, 403),
     ("/api/v1/_rbac-demo/perm/portal-own", UserRole.CUSTOMER, 200),
     ("/api/v1/_rbac-demo/perm/portal-own", None, 401),
+    # Permission: customer:read (Admin and Staff)
+    ("/api/v1/_rbac-demo/perm/customer-read", UserRole.ADMIN, 200),
+    ("/api/v1/_rbac-demo/perm/customer-read", UserRole.STAFF, 200),
+    ("/api/v1/_rbac-demo/perm/customer-read", UserRole.CUSTOMER, 403),
+    ("/api/v1/_rbac-demo/perm/customer-read", None, 401),
+    # Permission: customer:write (Admin and Staff)
+    ("/api/v1/_rbac-demo/perm/customer-write", UserRole.ADMIN, 200),
+    ("/api/v1/_rbac-demo/perm/customer-write", UserRole.STAFF, 200),
+    ("/api/v1/_rbac-demo/perm/customer-write", UserRole.CUSTOMER, 403),
+    ("/api/v1/_rbac-demo/perm/customer-write", None, 401),
+    # Permission: payment_term:read (Admin and Staff)
+    ("/api/v1/_rbac-demo/perm/payment-term-read", UserRole.ADMIN, 200),
+    ("/api/v1/_rbac-demo/perm/payment-term-read", UserRole.STAFF, 200),
+    ("/api/v1/_rbac-demo/perm/payment-term-read", UserRole.CUSTOMER, 403),
+    ("/api/v1/_rbac-demo/perm/payment-term-read", None, 401),
+    # Permission: payment_term:write (Admin only, staff read-only)
+    ("/api/v1/_rbac-demo/perm/payment-term-write", UserRole.ADMIN, 200),
+    ("/api/v1/_rbac-demo/perm/payment-term-write", UserRole.STAFF, 403),
+    ("/api/v1/_rbac-demo/perm/payment-term-write", UserRole.CUSTOMER, 403),
+    ("/api/v1/_rbac-demo/perm/payment-term-write", None, 401),
+    # Permission: subscription:close (Admin and Staff)
+    ("/api/v1/_rbac-demo/perm/subscription-close", UserRole.ADMIN, 200),
+    ("/api/v1/_rbac-demo/perm/subscription-close", UserRole.STAFF, 200),
+    ("/api/v1/_rbac-demo/perm/subscription-close", UserRole.CUSTOMER, 403),
+    ("/api/v1/_rbac-demo/perm/subscription-close", None, 401),
 ]
 
 

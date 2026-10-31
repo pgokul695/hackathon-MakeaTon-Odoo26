@@ -207,3 +207,21 @@ def revoke_staff_invitation(
     db.commit()
     db.refresh(invite)
     return InvitationResponse.model_validate(invite)
+
+
+# ------------------------------------------------------------------------------
+# Lifecycle Jobs
+# ------------------------------------------------------------------------------
+
+
+@router.post(
+    "/jobs/lifecycle/run",
+    summary="Trigger subscription lifecycle jobs (activate due, close expired)",
+)
+def run_lifecycle_jobs(
+    _admin_user: User = Depends(require_roles(UserRole.ADMIN)),
+) -> dict:
+    from app.services.lifecycle_service import lifecycle_service
+
+    result = lifecycle_service.run_lifecycle_jobs()
+    return result

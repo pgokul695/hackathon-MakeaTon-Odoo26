@@ -1,4 +1,5 @@
 from app.models.audit import AuditLog
+from app.models.customer import Customer
 from app.models.discount import (
     Discount,
     DiscountAppliesTo,
@@ -8,6 +9,7 @@ from app.models.discount import (
 )
 from app.models.email import EmailOutbox, EmailStatus
 from app.models.invitation import Invitation
+from app.models.payment_term import PaymentTerm
 from app.models.plan import BillingPeriod, Plan, PlanAvailability
 from app.models.product import Product, ProductType, ProductVariant
 from app.models.quotation_template import (
@@ -15,14 +17,22 @@ from app.models.quotation_template import (
     QuotationTemplateLine,
     template_line_variants,
 )
+from app.models.subscription import (
+    Subscription,
+    SubscriptionCloseReason,
+    SubscriptionEvent,
+    SubscriptionEventType,
+    SubscriptionLine,
+    SubscriptionLineVariant,
+    SubscriptionStatus,
+)
 from app.models.tax import Tax, TaxScope, product_taxes
 from app.models.token import EmailVerificationToken, PasswordResetToken, RefreshToken
-from app.models.user import CustomerProfile, User, UserRole
+from app.models.user import User, UserRole
 
 __all__ = [
     # Auth & Core
     "User",
-    "CustomerProfile",
     "UserRole",
     "RefreshToken",
     "PasswordResetToken",
@@ -49,4 +59,14 @@ __all__ = [
     "QuotationTemplate",
     "QuotationTemplateLine",
     "template_line_variants",
+    # Subscriptions & Customers (Phase 3)
+    "Customer",
+    "PaymentTerm",
+    "Subscription",
+    "SubscriptionStatus",
+    "SubscriptionCloseReason",
+    "SubscriptionEventType",
+    "SubscriptionLine",
+    "SubscriptionLineVariant",
+    "SubscriptionEvent",
 ]

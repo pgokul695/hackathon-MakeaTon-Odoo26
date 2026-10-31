@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import BaseModel
 
 if TYPE_CHECKING:
+    from app.models.customer import Customer
     from app.models.user import User
 
 
@@ -29,12 +30,19 @@ class Invitation(BaseModel):
     )
     accepted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    customer_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("customers.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
 
-    # Relationship
+    # Relationships
     inviter: Mapped[Optional["User"]] = relationship(
         "User",
         back_populates="invitations_sent",
         foreign_keys=[invited_by],
     )
+    customer: Mapped[Optional["Customer"]] = relationship("Customer")
 
     __table_args__ = (Index("ix_invitations_email_lower", func.lower(email)),)

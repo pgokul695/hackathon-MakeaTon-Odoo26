@@ -155,6 +155,41 @@ def preview_emails_command(args: argparse.Namespace) -> None:
             "inviter_name": "Sarah Connor (Admin)",
             "token": "sample-token-invite-1234567890abcdef",
         },
+        "portal_invite": {
+            "name": "Peter Gibbons",
+            "email": "peter@initech.com",
+            "token": "sample-token-portal-1234567890abcdef",
+            "expires_in_days": 7,
+        },
+        "quotation_sent": {
+            "customer_name": "Peter Gibbons",
+            "number": "SUB-000001",
+            "plan_name": "Monthly Growth Plan",
+            "valid_until": "November 30, 2026",
+            "currency": "INR",
+            "grand_total": "1800.00",
+            "portal_url": "https://brightloop.example.com/portal",
+            "lines": [
+                {"product_name": "Flagship CRM Software", "quantity": 1, "unit_price": "1000.00"},
+                {"product_name": "Analytics Add-on", "quantity": 1, "unit_price": "250.00"},
+            ],
+        },
+        "subscription_confirmed": {
+            "customer_name": "Peter Gibbons",
+            "number": "SUB-000001",
+            "plan_name": "Monthly Growth Plan",
+            "start_date": "November 01, 2026",
+            "expiry_date": "November 01, 2027",
+            "currency": "INR",
+            "grand_total": "1800.00",
+        },
+        "subscription_closed": {
+            "customer_name": "Peter Gibbons",
+            "number": "SUB-000001",
+            "plan_name": "Monthly Growth Plan",
+            "close_reason": "completed",
+            "closed_at": "October 31, 2026",
+        },
     }
 
     print(f"\nRendering email previews to: {output_dir}")
@@ -519,9 +554,61 @@ def seed_catalog_command(args: argparse.Namespace) -> None:
         elif tmpl2:
             print(f"  • Existing Quotation Template: {tmpl2.name}")
 
+        # 6. Payment Terms
+        from app.db.seeds import seed_payment_terms
+
+        seed_payment_terms(session)
+
         session.commit()
 
     print("\n--- Catalog Seeding Complete! ---")
+
+
+def seed_demo_command(args: argparse.Namespace) -> None:
+    if settings.ENVIRONMENT == "production" and not getattr(args, "force", False):
+        print("ERROR: Refusing to seed demo data in production without --force.", file=sys.stderr)
+        sys.exit(1)
+
+    # First ensure catalog and payment terms are present
+    seed_catalog_command(args)
+
+    from app.db.seeds import seed_demo_data
+
+    with SessionLocal() as session:
+        seed_demo_data(session)
+
+
+def seed_bulk_command(args: argparse.Namespace) -> None:
+    if settings.ENVIRONMENT == "production" and not getattr(args, "force", False):
+        print("ERROR: Refusing to run bulk seed in production without --force.", file=sys.stderr)
+        sys.exit(1)
+
+    # Ensure catalog is present
+    seed_catalog_command(args)
+
+    from app.db.seeds import seed_bulk_data
+
+    customers_count = getattr(args, "customers", 2000) or 2000
+    subscriptions_count = getattr(args, "subscriptions", 5000) or 5000
+    seed_val = getattr(args, "seed", 42) or 42
+
+    with SessionLocal() as session:
+        seed_bulk_data(
+            session=session,
+            num_customers=customers_count,
+            num_subscriptions=subscriptions_count,
+            random_seed=seed_val,
+        )
+
+
+def run_lifecycle_command(_args: argparse.Namespace) -> None:
+    setup_logging(settings.LOG_LEVEL)
+    from app.services.lifecycle_service import lifecycle_service
+
+    print("\n--- Running Brightloop Subscription Lifecycle Jobs ---")
+    results = lifecycle_service.run_lifecycle_jobs()
+    print(f"Results: {results}")
+    print("--- Lifecycle Jobs Complete ---\n")
 
 
 def main() -> None:
@@ -551,6 +638,42 @@ def main() -> None:
         "--force", action="store_true", help="Force seeding even in production environment"
     )
 
+    # seed-demo
+    demo_parser = subparsers.add_parser(
+        "seed-demo",
+        help="Seed demo data (customers, subscriptions across all states, renewal pair)",
+    )
+    demo_parser.add_argument(
+        "--force", action="store_true", help="Force seeding even in production environment"
+    )
+
+    # seed-bulk
+    bulk_parser = subparsers.add_parser(
+        "seed-bulk",
+        help="Seed large-scale benchmark data (default: 2,000 customers, 5,000 subscriptions)",
+    )
+    bulk_parser.add_argument(
+        "--customers", type=int, default=2000, help="Number of customers to seed (default: 2000)"
+    )
+    bulk_parser.add_argument(
+        "--subscriptions",
+        type=int,
+        default=5000,
+        help="Number of subscriptions to seed (default: 5000)",
+    )
+    bulk_parser.add_argument(
+        "--seed", type=int, default=42, help="Deterministic random seed (default: 42)"
+    )
+    bulk_parser.add_argument(
+        "--force", action="store_true", help="Force seeding even in production environment"
+    )
+
+    # run-lifecycle
+    subparsers.add_parser(
+        "run-lifecycle",
+        help="Run subscription lifecycle worker jobs (activate due, auto-close expired)",
+    )
+
     args = parser.parse_args()
     if args.command == "create-admin":
         create_admin_command(args)
@@ -558,6 +681,12 @@ def main() -> None:
         preview_emails_command(args)
     elif args.command == "seed-catalog":
         seed_catalog_command(args)
+    elif args.command == "seed-demo":
+        seed_demo_command(args)
+    elif args.command == "seed-bulk":
+        seed_bulk_command(args)
+    elif args.command == "run-lifecycle":
+        run_lifecycle_command(args)
 
 
 if __name__ == "__main__":

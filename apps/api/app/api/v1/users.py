@@ -5,14 +5,22 @@ User account management endpoints (/me):
 - POST /me/change-password: Change password and revoke other sessions
 """
 
+import uuid
+
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user
+from app.api.deps import get_current_user, get_keyset_params, require_verified_user
+from app.api.v1.subscriptions import _build_subscription_detail, _to_subscription_item
+from app.core.clock import Clock, get_clock
+from app.core.errors import NotFoundError
+from app.core.pagination import KeysetParams, KeysetResponse
 from app.db.session import get_db
 from app.models.user import User
 from app.schemas.auth import MessageResponse
+from app.schemas.subscription import SubscriptionDetailResponse, SubscriptionItem
 from app.schemas.user import ChangePasswordRequest, UpdateMeRequest, UserResponse
+from app.services.subscription_service import subscription_service
 from app.services.user_service import user_service
 
 router = APIRouter(tags=["User Profile"])
@@ -75,3 +83,55 @@ def change_password(
     return MessageResponse(
         message="Password updated successfully. Other device sessions have been signed out."
     )
+
+
+@router.get(
+    "/me/subscriptions",
+    response_model=KeysetResponse[SubscriptionItem],
+    summary="Get subscriptions owned by the current customer",
+)
+def get_my_subscriptions(
+    params: KeysetParams = Depends(get_keyset_params),
+    clock: Clock = Depends(get_clock),
+    current_user: User = Depends(require_verified_user),
+    db: Session = Depends(get_db),
+) -> KeysetResponse[SubscriptionItem]:
+    if not current_user.customer:
+        return KeysetResponse(
+            items=[],
+            next_cursor=None,
+            has_more=False,
+        )
+
+    page = subscription_service.list_subscriptions(
+        session=db,
+        params=params,
+        customer_id=current_user.customer.id,
+    )
+    return KeysetResponse(
+        items=[_to_subscription_item(s, clock) for s in page.items],
+        next_cursor=page.next_cursor,
+        has_more=page.has_more,
+    )
+
+
+@router.get(
+    "/me/subscriptions/{subscription_id}",
+    response_model=SubscriptionDetailResponse,
+    summary="Get subscription detail owned by the current customer",
+)
+def get_my_subscription_detail(
+    subscription_id: uuid.UUID,
+    clock: Clock = Depends(get_clock),
+    current_user: User = Depends(require_verified_user),
+    db: Session = Depends(get_db),
+) -> SubscriptionDetailResponse:
+    if not current_user.customer:
+        raise NotFoundError("Subscription not found")
+
+    sub = subscription_service.get_subscription(db, subscription_id)
+    if sub.customer_id != current_user.customer.id:
+        # Security requirement: another customer's id returns 404, not 403
+        raise NotFoundError("Subscription not found")
+
+    return _build_subscription_detail(sub, db, clock)

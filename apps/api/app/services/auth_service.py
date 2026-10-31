@@ -32,7 +32,7 @@ from app.core.security import (
     verify_password,
 )
 from app.models.user import User, UserRole
-from app.repositories import audit_repo, invitation_repo, token_repo, user_repo
+from app.repositories import audit_repo, customer_repo, invitation_repo, token_repo, user_repo
 from app.services.email.email_service import email_service
 
 
@@ -49,6 +49,7 @@ def mask_email(email: str) -> str:
 class AuthService:
     def __init__(self) -> None:
         self.user_repo = user_repo
+        self.customer_repo = customer_repo
         self.token_repo = token_repo
         self.invitation_repo = invitation_repo
         self.audit_repo = audit_repo
@@ -107,12 +108,19 @@ class AuthService:
             email_verified_at=None,
         )
 
-        self.user_repo.create_customer_profile(
-            session=session,
-            user_id=user.id,
-            company_name=company_name,
-            phone=phone,
+        existing_customer = self.customer_repo.get_by_email(
+            session, normalized_email, active_only=True
         )
+        if not existing_customer:
+            # Self-registration with no match creates a new customer record, as today
+            self.customer_repo.create(
+                session=session,
+                name=full_name,
+                email=normalized_email,
+                company_name=company_name,
+                phone=phone,
+                user_id=user.id,
+            )
 
         # Create email verification token (valid 24h)
         raw_verify_token = generate_secure_token()
@@ -560,6 +568,22 @@ class AuthService:
         self.token_repo.mark_email_verification_token_used(session, token_record)
         self.user_repo.set_email_verified(session, user)
 
+        # Portal linking rule (b): Link unlinked customer matching email upon email verification
+        if not user.customer:
+            existing_customer = self.customer_repo.get_by_email(
+                session, user.email, active_only=True
+            )
+            if existing_customer and existing_customer.user_id is None:
+                existing_customer.user_id = user.id
+                session.add(existing_customer)
+            elif not existing_customer:
+                self.customer_repo.create(
+                    session=session,
+                    name=user.full_name,
+                    email=user.email,
+                    user_id=user.id,
+                )
+
         self.audit_repo.record(
             session=session,
             actor_user_id=user.id,
@@ -691,6 +715,19 @@ class AuthService:
         )
 
         self.invitation_repo.mark_accepted(session, invite)
+
+        # Portal linking rule (a): Link customer record when staff sends a
+        # portal invitation and invitee accepts it
+        if invite.customer_id:
+            customer = self.customer_repo.get_by_id(session, invite.customer_id)
+            if customer:
+                customer.user_id = user.id
+                session.add(customer)
+        elif str(invite.role).lower() == UserRole.CUSTOMER.value:
+            customer = self.customer_repo.get_by_email(session, invite.email, active_only=True)
+            if customer:
+                customer.user_id = user.id
+                session.add(customer)
 
         # Issue session tokens
         raw_refresh = generate_secure_token()

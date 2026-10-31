@@ -1,0 +1,16 @@
+Your Quotation {{ number }} is Ready
+
+Hello {{ customer_name | default('Valued Customer') }},
+
+We have prepared a subscription quotation for your review on the {{ plan_name }}.
+
+- Quotation Number: {{ number }}
+- Plan: {{ plan_name }} ({{ billing_period }})
+- Valid Until: {{ valid_until }}
+- Estimated Period Total: {{ currency }} {{ grand_total }}
+
+{% if portal_url %}
+View in portal: {{ portal_url }}
+{% endif %}
+
+Please contact your sales representative or reply to this email to accept or adjust this quotation.

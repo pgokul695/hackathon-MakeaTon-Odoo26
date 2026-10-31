@@ -38,6 +38,9 @@ class ProductVariantResponse(BaseModel):
     updated_at: datetime
 
 
+ProductVariantItem = ProductVariantResponse
+
+
 class BulkVariantItem(BaseModel):
     id: UUID | None = None
     attribute: str = Field(..., min_length=1, max_length=100)

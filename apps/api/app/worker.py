@@ -4,11 +4,13 @@ import threading
 import time
 from datetime import UTC, datetime
 
+from app.core.clock import system_clock
 from app.core.config import settings
 from app.core.logging import logger, setup_logging
 from app.db.session import SessionLocal
 from app.repositories.outbox_repo import outbox_repo
 from app.services.email.email_service import email_service
+from app.services.lifecycle_service import lifecycle_service
 
 # Event used to coordinate graceful worker termination
 stop_event = threading.Event()
@@ -75,9 +77,22 @@ def run_worker() -> None:
     )
 
     start_time = time.monotonic()
+    last_lifecycle_date = None
 
     try:
         while not stop_event.is_set():
+            # Check lifecycle jobs on business date rollover / startup
+            today = system_clock.today()
+            if today != last_lifecycle_date:
+                try:
+                    logger.info(
+                        f"Triggering scheduled daily lifecycle jobs for {today.isoformat()}..."
+                    )
+                    lifecycle_service.run_lifecycle_jobs()
+                    last_lifecycle_date = today
+                except Exception as e:
+                    logger.error(f"Error executing lifecycle jobs: {e}", exc_info=True)
+
             # Process outbox emails
             try:
                 processed = process_outbox_batch()

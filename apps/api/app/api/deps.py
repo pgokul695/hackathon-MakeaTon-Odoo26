@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.errors import AuthenticationError, ForbiddenError
+from app.core.pagination import get_keyset_params  # noqa: F401
 from app.core.permissions import Permission, role_has_permission
 from app.core.security import decode_access_token
 from app.db.session import get_db
@@ -96,6 +97,16 @@ def require_permissions(*permissions: str | Permission) -> Callable[[User], User
         return current_user
 
     return perm_dependency
+
+
+def require_verified_user(current_user: User = Depends(get_current_user)) -> User:
+    """
+    Enforces that the user has verified their email before accessing portal data.
+    Unverified accounts never see linked customer or subscription data.
+    """
+    if not current_user.email_verified_at:
+        raise ForbiddenError("Email verification required to access customer portal data")
+    return current_user
 
 
 def scope_to_owner(

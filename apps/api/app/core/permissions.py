@@ -14,6 +14,14 @@ class Permission(StrEnum):
     # User / Admin Management
     USER_MANAGE = "user:manage"
 
+    # Customer Management
+    CUSTOMER_READ = "customer:read"
+    CUSTOMER_WRITE = "customer:write"
+
+    # Payment Terms
+    PAYMENT_TERM_READ = "payment_term:read"
+    PAYMENT_TERM_WRITE = "payment_term:write"
+
     # Catalog & Configuration
     PRODUCT_READ = "product:read"
     PRODUCT_WRITE = "product:write"
@@ -51,6 +59,8 @@ class Permission(StrEnum):
 ALL_PERMISSIONS: set[str] = {p.value for p in Permission}
 
 READ_PERMISSIONS: set[str] = {
+    Permission.CUSTOMER_READ.value,
+    Permission.PAYMENT_TERM_READ.value,
     Permission.PRODUCT_READ.value,
     Permission.PLAN_READ.value,
     Permission.TAX_READ.value,
@@ -63,8 +73,10 @@ READ_PERMISSIONS: set[str] = {
 }
 
 STAFF_PERMISSIONS: set[str] = READ_PERMISSIONS | {
+    Permission.CUSTOMER_WRITE.value,
     Permission.SUBSCRIPTION_WRITE.value,
     Permission.SUBSCRIPTION_CONFIRM.value,
+    Permission.SUBSCRIPTION_CLOSE.value,
     Permission.INVOICE_WRITE.value,
     Permission.INVOICE_CONFIRM.value,
     Permission.INVOICE_CANCEL.value,

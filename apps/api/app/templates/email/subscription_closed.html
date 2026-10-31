@@ -1,0 +1,28 @@
+{% extends "email/base.html" %}
+
+{% block content %}
+<h1 style="margin: 0 0 16px 0; font-size: 20px; font-weight: 600; color: #0c2a4d; line-height: 28px;">Subscription {{ number }} Closed</h1>
+
+<p style="margin: 0 0 16px 0;">Hello {{ customer_name | default('Valued Customer') }},</p>
+
+<p style="margin: 0 0 24px 0;">Your subscription on the <strong>{{ plan_name }}</strong> has been closed.</p>
+
+<div style="background-color: #f6f8fb; border: 1px solid #e1e7f0; border-radius: 6px; padding: 16px; margin: 0 0 24px 0;">
+  <table role="presentation" border="0" cellpadding="4" cellspacing="0" width="100%" style="font-size: 14px; color: #1e334d;">
+    <tr>
+      <td><strong>Subscription Number:</strong></td>
+      <td align="right">{{ number }}</td>
+    </tr>
+    <tr>
+      <td><strong>Closure Reason:</strong></td>
+      <td align="right">{{ close_reason }}</td>
+    </tr>
+    <tr>
+      <td><strong>Closed On:</strong></td>
+      <td align="right">{{ closed_at }}</td>
+    </tr>
+  </table>
+</div>
+
+<p style="margin: 0 0 8px 0; font-size: 13px; color: #5a6e85;">If you have any questions or would like to reactivate or renew your services, please contact our support team.</p>
+{% endblock %}

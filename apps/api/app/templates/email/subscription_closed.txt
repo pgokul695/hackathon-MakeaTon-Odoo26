@@ -1,0 +1,11 @@
+Subscription {{ number }} Closed
+
+Hello {{ customer_name | default('Valued Customer') }},
+
+Your subscription on the {{ plan_name }} has been closed.
+
+- Subscription Number: {{ number }}
+- Closure Reason: {{ close_reason }}
+- Closed On: {{ closed_at }}
+
+If you have any questions or would like to reactivate or renew your services, please contact our support team.
